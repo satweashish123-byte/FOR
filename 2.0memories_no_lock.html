@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+
+<html lang="mr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>अनिशूसाठी मनापासून 💗</title>
+<style>
+:root{--pink:#ff4fa3;--hot:#ff1687;--pale:#ffe3f1;--deep:#8e1455}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:"Noto Sans Devanagari","Mangal",system-ui,sans-serif;background:#ffb9dc;color:#64133f}
+body{background:radial-gradient(circle at 15% 15%,#fff5fb 0 2%,transparent 20%),radial-gradient(circle at 85% 80%,#ff70b7 0 1%,transparent 25%),linear-gradient(135deg,#ff9ccc,#ffe0ef 48%,#ffacd2);position:relative}
+#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}.float{position:absolute;bottom:-50px;animation:rise linear infinite;opacity:.65;filter:drop-shadow(0 2px 5px #ff4fa355)}@keyframes rise{to{transform:translateY(-115vh) rotate(360deg);opacity:0}}.sparkle{position:absolute;animation:twinkle 1.5s infinite alternate}@keyframes twinkle{from{opacity:.2;transform:scale(.65)}to{opacity:1;transform:scale(1.25) rotate(25deg)}}
+#app{position:relative;z-index:1;width:100%;height:100dvh;display:flex;align-items:center;justify-content:center;padding:14px}
+.page{display:none;width:min(100%,680px);height:min(92dvh,900px);overflow:hidden;border:2px solid #fff8fc;border-radius:28px;background:linear-gradient(160deg,#fff8fcf5,#ffe2f0f2 50%,#ffc4e1f5);box-shadow:0 18px 60px #b51c6b45,inset 0 0 30px #ffaad433;position:relative;padding:clamp(18px,4vw,34px);text-align:center;animation:pageIn .65s cubic-bezier(.2,.9,.3,1)}
+.page.active{display:flex;flex-direction:column;align-items:center;justify-content:center;animation:pageIn .65s cubic-bezier(.2,.9,.3,1),softGlow 4s ease-in-out infinite alternate}@keyframes softGlow{from{box-shadow:0 18px 50px #b51c6b35,inset 0 0 24px #ffaad422}to{box-shadow:0 20px 65px #ff168744,inset 0 0 34px #ffaad455}}@keyframes pageIn{from{opacity:0;transform:scale(.97) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.page:before{content:"";position:absolute;inset:8px;border:1px solid #ff78b855;border-radius:21px;pointer-events:none;z-index:0}.page>*{position:relative;z-index:1}.page .heartbig{z-index:2}.kicker{font-size:.82rem;letter-spacing:1px;color:#c3337c;font-weight:700;margin-bottom:8px}
+h1{font-size:clamp(1.7rem,6vw,2.7rem);line-height:1.35;margin:8px 0 16px;color:#a31760;text-shadow:0 2px 0 white}h2{font-size:clamp(1.3rem,4.7vw,2rem);line-height:1.45;margin:8px 0 12px;color:#b51c6b}
+p{font-size:clamp(1rem,3.6vw,1.22rem);line-height:1.85;margin:8px 0;max-width:560px;font-weight:800;text-shadow:0 0 .35px currentColor}.heartbig{font-size:clamp(3.5rem,15vw,6.5rem);animation:heartbeat 1.15s infinite;filter:drop-shadow(0 8px 8px #f45aa977)}@keyframes heartbeat{0%,100%{transform:scale(1)}14%{transform:scale(1.16)}28%{transform:scale(1)}42%{transform:scale(1.1)}}
+.pill{border:1px solid #ff7cb9;background:#fff8fcbb;border-radius:999px;padding:8px 15px;color:#9e185c;font-size:.9rem;margin:4px}.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px;position:relative;z-index:2}
+button{font:inherit;font-weight:750;border:0;border-radius:999px;padding:13px 20px;cursor:pointer;transition:transform .22s,box-shadow .22s;box-shadow:0 7px 18px #c71c7540}button:hover{transform:translateY(-3px) scale(1.03)}.primary{background:linear-gradient(120deg,#ff258e,#ff73b7);color:white;border:1px solid #fff9}.secondary{background:#fff7fb;color:#a31760;border:1px solid #ff8bc3}
+.pagecount{position:absolute;top:19px;right:24px;font-size:.8rem;color:#c23a7b;background:#fff9;border-radius:999px;padding:6px 10px}.note{font-size:.86rem;color:#a33b70;margin-top:12px}
+.memory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:560px;margin:8px 0}.memory-card{min-width:0;padding:12px 7px;border:1px solid #ff91c5;border-radius:18px;background:linear-gradient(145deg,#fffafd,#ffd9eb);box-shadow:0 8px 20px #c71c7520;display:flex;flex-direction:column;align-items:center;gap:5px;animation:cardFloat 3.5s ease-in-out infinite alternate}.memory-card:nth-child(2){animation-delay:.4s}.memory-card:nth-child(3){animation-delay:.8s}.memory-card span{font-size:2rem}.memory-card b{font-size:.85rem;color:#a31760}.memory-card small{font-size:.73rem;line-height:1.5;color:#8e4267}@keyframes cardFloat{to{transform:translateY(-5px)}}
+.passage-heart{position:absolute;z-index:0;pointer-events:none;opacity:.28;animation:passageFloat 6s ease-in-out infinite alternate;font-size:22px}
+@keyframes passageFloat{from{transform:translateY(8px) rotate(-12deg);opacity:.15}to{transform:translateY(-12px) rotate(12deg);opacity:.45}}
+.photo-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:560px;margin:8px auto 10px}.polaroid{padding:7px 7px 10px;background:#fffdfd;border:1px solid #ffd3e7;border-radius:8px;box-shadow:0 7px 16px #a71b6020;transform:rotate(-2deg);animation:cardFloat 3.4s ease-in-out infinite alternate}.polaroid:nth-child(2){transform:rotate(2deg);animation-delay:.5s}.polaroid:nth-child(3){transform:rotate(-1deg);animation-delay:1s}.photo-placeholder{height:auto;aspect-ratio:4/5;min-height:76px;border-radius:5px;background:linear-gradient(145deg,#ffe5f2,#ffc4df 55%,#fff4fa);display:flex;align-items:center;justify-content:center;font-size:1.8rem}.polaroid small{display:block;font-size:.68rem;line-height:1.35;margin-top:6px;color:#a31760}.letter-toggle{margin:8px auto 4px}.secret-letter{display:none;text-align:left;margin:12px auto;padding:16px 17px;max-width:540px;border:1px solid #ff9dcc;border-radius:18px;background:linear-gradient(145deg,#fffafd,#ffe2f0);box-shadow:0 8px 24px #c71c7520;line-height:1.75;animation:pageIn .55s ease}.secret-letter.open{display:block}.signature{position:fixed;top:12px;right:12px;left:auto;z-index:20;padding:8px 13px;border:1px solid #fff9;border-radius:0 18px 18px 18px;background:linear-gradient(120deg,#fff8fce8,#ffd3e9e8);color:#a31760;font-weight:800;font-size:clamp(.76rem,2.8vw,.95rem);box-shadow:0 6px 18px #b51c6b30;animation:signatureGlow 2.8s ease-in-out infinite alternate;pointer-events:none}@keyframes signatureGlow{from{box-shadow:0 4px 12px #b51c6b22;transform:translateY(0)}to{box-shadow:0 7px 22px #ff168755;transform:translateY(-2px)}}.pressme{animation:pressNudge 1.5s ease-in-out infinite;position:relative}.pressme:after{content:"👆 इथे प्रेस कर";display:block;font-size:.72rem;font-weight:700;margin-top:4px;color:#fff7fb}@keyframes pressNudge{0%,100%{transform:translateY(0) scale(1);box-shadow:0 7px 18px #c71c7540}50%{transform:translateY(-3px) scale(1.035);box-shadow:0 10px 25px #ff168766}}.timeline{width:100%;max-width:520px;text-align:left;margin:8px 0;display:grid;gap:8px}.timeline-item{display:grid;grid-template-columns:42px 1fr;align-items:start;gap:10px;padding:10px 12px;border:1px solid #ff9dcc;border-radius:16px;background:#fff9fdc9;box-shadow:0 5px 15px #c71c7515}.timeline-item .icon{font-size:1.5rem;text-align:center}.timeline-item b{display:block;color:#a31760;margin-bottom:3px}.timeline-item small{font-size:.82rem;line-height:1.55}.letter-toggle{margin:8px auto 4px}.secret-letter{display:none;text-align:left;margin:10px auto;padding:15px;max-width:540px;border:1px solid #ff9dcc;border-radius:18px;background:linear-gradient(145deg,#fffafd,#ffe2f0);box-shadow:0 8px 24px #c71c7520;line-height:1.75;animation:pageIn .55s ease;font-weight:750}.secret-letter.open{display:block}.reply-choice{min-width:135px;max-width:230px;white-space:normal}.reply-result{min-height:2.5em;color:#a31760;font-weight:800;margin-top:10px}.promise-card{max-width:520px;padding:16px;border:1px solid #ff8bc3;border-radius:20px;background:#fff8fcbb;box-shadow:0 8px 22px #c71c7520;margin:8px 0}.promise-card p{font-size:clamp(.95rem,3.4vw,1.12rem)}.page{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#ff91c5 #fff0f7}.confetti{position:fixed;z-index:10;pointer-events:none;top:-20px;animation:confettiFall 3.5s linear forwards}@keyframes confettiFall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+@media(max-height:760px){.page{height:96dvh;padding:14px;overflow-y:auto}.heartbig{font-size:3rem}h1{font-size:1.5rem}p{font-size:.92rem;line-height:1.55}.actions{margin-top:8px}.memory-card{padding:8px 5px}.memory-card span{font-size:1.6rem}}@media(max-width:390px){.photo-placeholder{height:auto;min-height:62px}.polaroid{padding:5px 5px 8px}.polaroid small{font-size:.61rem}.memory-grid{gap:5px}.memory-card b{font-size:.75rem}.memory-card small{font-size:.66rem}}
+
+/* Romantic cinematic polish: keep the familiar pink identity, add depth and variety */
+:root{--pink:#ff4fa3;--hot:#f51d83;--pale:#ffe8f3;--deep:#74103f;--wine:#6e163f;--gold:#d99aaf}
+body{background:radial-gradient(ellipse at 12% 8%,#fffaff 0,transparent 32%),radial-gradient(ellipse at 88% 90%,#e86bb1 0,transparent 34%),linear-gradient(135deg,#f99acb 0%,#ffe5f2 44%,#f6b0d4 100%);background-size:100% 100%}
+@keyframes backdropDrift{from{background-position:0% 0%,100% 100%,0% 50%}to{background-position:15% 10%,80% 85%,100% 50%}}
+.page{border:1px solid #fff;background:linear-gradient(150deg,#fffafdF5,#ffe7f3F2 48%,#fbd0e6F5);box-shadow:0 22px 70px #76144330,inset 0 0 0 1px #fff9,inset 0 0 36px #ffabd52b}
+.page:before{border:1px solid #d96a9a70;inset:10px;border-radius:20px}
+.page.active{animation:cinematicPageIn .28s ease-out}
+@keyframes cinematicPageIn{from{opacity:0;transform:translateY(5px) scale(.995)}to{opacity:1;transform:translateY(0) scale(1)}}
+h1{color:#821449;text-shadow:0 2px 0 #fff,0 7px 24px #e77aaa25;letter-spacing:.1px}
+h2{color:#a51c5b;text-shadow:0 1px 0 #fff8}
+.kicker{color:#9e285d;letter-spacing:.7px}
+p{font-weight:800;text-shadow:0 0 .4px currentColor}
+.primary{background:linear-gradient(120deg,#b51c65 0%,#f33e91 48%,#ff83ba 100%);background-size:180% 180%;animation:buttonSheen 5s ease-in-out infinite alternate;color:#fff;box-shadow:0 8px 22px #b51c6540,inset 0 1px 0 #ffffff70}
+@keyframes buttonSheen{from{background-position:0% 50%}to{background-position:100% 50%}}
+.secondary{background:linear-gradient(135deg,#fffafd,#ffe8f3);color:#8f174d;border:1px solid #e88ab5;box-shadow:0 7px 20px #8e14551b,inset 0 1px 0 #fff}
+button:focus-visible{outline:3px solid #8e1455;outline-offset:3px}
+.memory-card,.promise-card,.timeline-item{border-color:#e994bb;background:linear-gradient(145deg,#fffdfef0,#ffe2f0e8);box-shadow:0 10px 25px #8e14551c,inset 0 1px 0 #fff}
+.photo-placeholder{background:radial-gradient(circle at 30% 20%,#fff 0,transparent 30%),linear-gradient(145deg,#fce4f0,#ef9fc7 60%,#fff2f8);border:1px solid #fff;box-shadow:inset 0 0 18px #b51c6510}
+.polaroid{box-shadow:0 10px 24px #7c16401c,0 0 0 1px #fff inset}
+.secret-letter{border-color:#d977a4;background:linear-gradient(145deg,#fffdfd,#fff0f7 65%,#fbd5e7);box-shadow:0 14px 30px #8e14551c,inset 0 0 0 1px #fff}
+.signature{background:linear-gradient(120deg,#fffafdf2,#f8d0e4f2);border:1px solid #fff;box-shadow:0 8px 24px #74103f25,0 0 0 1px #d66d9a40;letter-spacing:.2px}
+.pagecount{border:1px solid #fff;background:#fffaf0d9;color:#8e1455;box-shadow:0 4px 12px #8e145512}
+/* Distinct mood per chapter, while the whole site stays pink */
+.page:nth-of-type(3n+1){background:linear-gradient(150deg,#fffafdF7,#ffe4f1F2 55%,#f8c5dfF5)}
+.page:nth-of-type(3n+2){background:linear-gradient(150deg,#fffafdF5,#f9e4f3F2 50%,#f7cde8F5)}
+.page:nth-of-type(3n){background:linear-gradient(150deg,#fff9fcF5,#ffe7edF2 48%,#f7c4d8F5)}
+.page .heartbig{filter:drop-shadow(0 8px 10px #c62c7850)}
+.passage-heart{text-shadow:0 2px 10px #f065a455}
+.page.active{box-shadow:0 16px 42px #76144324,inset 0 0 0 1px #fff9}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+@media(max-width:520px){#app{padding:8px}.page{border-radius:23px;padding:clamp(16px,4vw,25px)}.signature{top:8px;right:8px}.page:before{inset:7px}.actions button{padding:11px 15px}}
+
+.top-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:30;background:#ffffff66;pointer-events:none}.top-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff4fa3,#ffe0f0);box-shadow:0 0 8px #ff168766;transition:width .22s ease}
+
+/* Romantic + cinematic polish: subtle, lightweight and mobile-friendly */
+.page.active .kicker{animation:softReveal .48s ease both;animation-delay:.04s}
+.page.active .heartbig{animation:heartReveal .62s cubic-bezier(.2,.8,.2,1) both,heartbeat 1.35s 0.62s infinite}
+.page.active h1,.page.active h2{animation:softReveal .52s ease both;animation-delay:.10s}
+.page.active p,.page.active .pill,.page.active .promise-card,.page.active .timeline,.page.active .memory-grid,.page.active .photo-strip,.page.active .secret-letter{animation:softReveal .56s ease both;animation-delay:.16s}
+.page.active .actions{animation:softReveal .5s ease both;animation-delay:.2s}
+@keyframes softReveal{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes heartReveal{0%{opacity:0;transform:scale(.72)}75%{opacity:1;transform:scale(1.08)}100%{transform:scale(1)}}
+.actions button{transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+.actions button:hover{transform:translateY(-2px);filter:brightness(1.035);box-shadow:0 9px 22px #c71c7530}
+.actions button:active{transform:scale(.975)}
+.polaroid{transition:transform .22s ease,box-shadow .22s ease}
+.polaroid:hover{transform:translateY(-3px) rotate(0deg);box-shadow:0 11px 23px #a71b6030}
+/* Mobile scroll performance: avoid promoting every floating heart to a GPU layer. */
+#hearts .float{will-change:auto}
+@media(max-width:520px){.page.active .heartbig{animation:heartReveal .55s ease both,heartbeat 1.5s .55s infinite}.actions button:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.page.active .kicker,.page.active .heartbig,.page.active h1,.page.active h2,.page.active p,.page.active .pill,.page.active .promise-card,.page.active .timeline,.page.active .memory-grid,.page.active .photo-strip,.page.active .secret-letter,.page.active .actions{animation:none!important}}
+
+/* Final blended style: romantic softness + cinematic reveal + magical finale */
+.page.active{isolation:isolate}
+.page.active:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 15%,#ffffff24 42%,transparent 66%);background-size:220% 100%;animation:pageGlimmer 1.1s ease-out both;z-index:0}
+@keyframes pageGlimmer{from{background-position:120% 0;opacity:.7}to{background-position:-120% 0;opacity:0}}
+.photo-placeholder img,.polaroid img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;border-radius:5px;background:#fffafd;transition:transform .35s ease,filter .35s ease}
+.featured-memory{width:min(78%,330px);margin:12px auto 8px;padding:7px 7px 11px;background:#fffdfd;border:1px solid #ffd3e7;border-radius:10px;box-shadow:0 10px 28px #a71b6030;transform:rotate(-1deg);cursor:zoom-in;overflow:hidden}.featured-memory img{display:block;width:100%;height:auto;max-height:38dvh;object-fit:contain;object-position:center;border-radius:6px;background:#fff7fb}.featured-memory small{display:block;margin-top:7px;color:#a31760;font-weight:800}
+.polaroid:has(img){cursor:zoom-in;transform:rotate(-2deg);overflow:hidden}
+.polaroid:has(img):hover{transform:translateY(-4px) rotate(0deg) scale(1.025);box-shadow:0 15px 28px #a71b6035}
+.photo-placeholder:has(img){overflow:hidden;padding:0}
+.polaroid:has(img):hover img{transform:scale(1.045);filter:saturate(1.05)}
+.photo-hint{display:inline-block;margin:10px auto 2px;padding:9px 13px;border:1px solid #ff9dcc;border-radius:18px;background:linear-gradient(120deg,#fff7fb,#ffe0ef,#fff7fb);color:#a31760;font-weight:750;box-shadow:0 5px 18px #ff168733;animation:photoHintGlow 2s ease-in-out infinite,photoHintFloat 2.8s ease-in-out infinite;max-width:100%}@keyframes photoHintGlow{0%,100%{box-shadow:0 4px 12px #ff168722;border-color:#ffc1df}50%{box-shadow:0 7px 24px #ff168766;border-color:#ff65ae}}@keyframes photoHintFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}.photo-lightbox{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:20px;background:#351025d9;backdrop-filter:blur(5px);opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s ease}
+.photo-lightbox.open{opacity:1;visibility:visible}
+.photo-lightbox img{max-width:min(94vw,780px);max-height:82dvh;object-fit:contain;border:5px solid #fff8fc;border-radius:14px;box-shadow:0 18px 70px #0006;transform:scale(.94);transition:transform .25s ease}
+.photo-lightbox.open img{transform:scale(1)}
+.photo-lightbox button{position:absolute;top:18px;right:18px;background:#fff2f8;color:#8e1455;font-size:1.15rem;padding:9px 14px}
+.confetti{filter:drop-shadow(0 2px 5px #ff9dcc66)}
+@media(max-width:520px){
+  .photo-lightbox{padding:10px}
+  .photo-lightbox img{max-width:97vw;max-height:84dvh;border-width:4px}
+  /* Keep all three memory photos in one row on phones, as requested. */
+  .photo-strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-width:560px;margin:12px auto}
+  .photo-strip .polaroid{padding:5px 4px 8px;transform:none;animation:none}
+  .photo-strip .photo-placeholder{aspect-ratio:4/5;min-height:85px}
+  .photo-strip .polaroid small{font-size:.64rem;line-height:1.35}
+  .photo-strip .polaroid img{object-fit:contain}
+}
+@media(max-width:360px){.photo-strip{gap:5px}.photo-strip .polaroid{padding:4px 3px 7px}.photo-strip .photo-placeholder{min-height:70px}.photo-strip .polaroid small{font-size:.58rem;line-height:1.3}}
+
+@media(prefers-reduced-motion:reduce){.page.active:after{animation:none!important}.photo-lightbox img{transition:none}.photo-hint{animation:none!important}}
+
+/* Ashu signature tag: strongest highlight, isolated to this tag only */
+.signature{position:fixed;isolation:isolate;overflow:hidden;transform-origin:top right;border:1.5px solid #fff!important;background:linear-gradient(115deg,#fffaff 0%,#ffd0e8 28%,#fff 48%,#ff9dce 72%,#fff3fa 100%)!important;background-size:240% 240%!important;color:#9b0753!important;text-shadow:0 1px 0 #fff,0 0 10px #ff69b4a8;box-shadow:0 0 0 2px #ff8fc755,0 0 12px 4px #ff3e9b88,0 6px 20px #a9005870,inset 0 1px 0 #fff!important;animation:ashuTagPulse 1.65s ease-in-out infinite,ashuTagShimmer 3.1s linear infinite!important}
+.signature:before{content:"✦";position:absolute;left:9px;top:1px;font-size:10px;color:#ff168b;text-shadow:0 0 8px #ff168b;animation:ashuTagStar 1.1s ease-in-out infinite alternate;pointer-events:none}
+.signature:after{content:"";position:absolute;top:-45%;bottom:-45%;left:-65%;width:38%;background:linear-gradient(90deg,transparent,#fff 45%,#fff9 60%,transparent);transform:skewX(-22deg);animation:ashuTagSweep 2.1s ease-in-out infinite;pointer-events:none}
+@keyframes ashuTagPulse{0%,100%{transform:translateY(0) scale(1);box-shadow:0 0 0 2px #ff8fc755,0 0 12px 4px #ff3e9b88,0 6px 20px #a9005870,inset 0 1px 0 #fff}50%{transform:translateY(-2px) scale(1.055);box-shadow:0 0 0 3px #ff8fc799,0 0 24px 8px #ff168bbb,0 9px 27px #a9005890,inset 0 1px 0 #fff}}
+@keyframes ashuTagShimmer{0%{background-position:0% 50%}100%{background-position:240% 50%}}
+@keyframes ashuTagSweep{0%,25%{left:-65%;opacity:0}45%{opacity:1}75%,100%{left:135%;opacity:0}}
+@keyframes ashuTagStar{from{opacity:.45;transform:scale(.8) rotate(0)}to{opacity:1;transform:scale(1.3) rotate(25deg)}}
+@media(prefers-reduced-motion:reduce){.signature{animation:none!important}.signature:before,.signature:after{animation:none!important}}
+
+
+/* Fix: only the added Warud memory page should scroll fully on small screens */
+.page.warud-memory-page{justify-content:flex-start;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.page.warud-memory-page>*{flex-shrink:0}
+.page.warud-memory-page .memory-grid,
+.page.warud-memory-page .photo-row{flex-shrink:0}
+
+/* Final gentle finish: preserve every page, message, photo, song and existing interaction. */
+button:focus-visible,.polaroid img:focus-visible{outline:3px solid #9e185c;outline-offset:3px}
+button:active{transform:scale(.98)}
+.photo-strip .polaroid{min-width:0}
+.photo-strip .polaroid img{cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+.photo-lightbox button{z-index:2;box-shadow:0 5px 18px #0002}
+.photo-lightbox button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:520px){
+  .photo-strip{width:100%;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+  .photo-strip .polaroid small{overflow-wrap:anywhere}
+  .page{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .actions button{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){button,.polaroid,.polaroid img{transition:none!important}}
+
+
+/* Ashu's video memories page — additive only; existing theme and interactions remain intact */
+.video-memory-grid{width:100%;max-width:560px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px auto}
+.video-memory-card{min-width:0;padding:9px;border:1px solid #e994bb;border-radius:18px;background:linear-gradient(145deg,#fffdfef5,#ffe2f0ed);box-shadow:0 8px 22px #8e14551c;text-align:center}
+.video-memory-card video{display:block;width:100%;aspect-ratio:9/16;max-height:260px;object-fit:contain;background:#2c1020;border:2px solid #fff;border-radius:12px}
+.video-memory-card b{display:block;margin:8px 0 2px;color:#8e1455;font-size:.92rem}
+.video-memory-card small{display:block;color:#9c3a70;font-size:.76rem;line-height:1.45}
+.video-memory-intro{max-width:540px}
+@media(max-width:420px){.video-memory-grid{gap:8px}.video-memory-card{padding:6px}.video-memory-card video{max-height:220px}.video-memory-card b{font-size:.82rem}}
+
+/* Individual video-surprise pages: same pink theme, one clip per page */
+.video-surprise-icon{font-size:clamp(2.2rem,8vw,3.3rem);margin:2px 0 4px;filter:drop-shadow(0 5px 10px #e77aaa44);animation:heartbeat 1.5s infinite}
+.video-single-frame{width:min(100%,330px);margin:6px auto 8px;padding:6px;border:1px solid #e994bb;border-radius:20px;background:linear-gradient(145deg,#fffdfef5,#ffe2f0ed);box-shadow:0 8px 22px #8e14551c}
+.video-single-frame video{display:block;width:100%;height:min(39dvh,350px);min-height:145px;object-fit:contain;background:#2c1020;border-radius:14px}
+.quote-bubble{width:100%;max-width:520px;padding:10px 14px;margin:4px auto;border:1px solid #f3a2c8;border-radius:18px;background:#fff9fdcc;box-shadow:0 5px 16px #c71c7515}
+.quote-bubble p{font-size:clamp(.9rem,3.2vw,1.08rem);line-height:1.55;margin:0;color:#821449}
+.reaction-prompt{font-size:.86rem;font-weight:850;color:#9e285d;margin:3px 0}
+.reaction-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;width:100%;margin:2px 0}
+.reaction-choice{padding:8px 10px;font-size:.78rem;box-shadow:0 4px 12px #c71c7520}
+.video-reaction-result{min-height:1.4em;font-size:.82rem;font-weight:850;color:#a31760;margin:2px 0}
+@media(max-height:760px){.video-single-frame video{height:30dvh;min-height:115px}.video-single-frame{width:min(100%,270px);margin:3px auto}.quote-bubble{padding:7px 10px}.quote-bubble p{font-size:.85rem;line-height:1.4}.video-surprise-icon{font-size:2rem}.reaction-choice{padding:6px 8px}.reaction-prompt{font-size:.78rem}}
+
+
+/* Dream-video pages: soft cinematic glow, drifting stars and gentle entrance */
+.video-single-page{overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 0%,#ffe3f1a8 0%,transparent 52%)}
+.video-single-page:before{content:"✦   ·   ♡   ·   ✧   ·   ♡   ·   ✦";position:absolute;z-index:-1;inset:12% -30% auto;text-align:center;white-space:nowrap;color:#e6a0c3;opacity:.42;letter-spacing:1.1rem;font-size:1.2rem;animation:dreamDrift 15s linear infinite;pointer-events:none}
+.video-single-page .video-single-frame{animation:dreamFloat 4.5s ease-in-out infinite;box-shadow:0 10px 28px #c94f8b22,0 0 0 1px #ffffffb0 inset}
+.video-single-page .quote-bubble{animation:quoteRise .75s ease both;border:1px solid #f2c4d9;box-shadow:0 8px 24px #c94f8b12}
+.video-single-page .reaction-buttons button{transition:transform .2s ease,box-shadow .2s ease}
+.video-single-page .reaction-buttons button:active{transform:scale(.96)}
+@keyframes dreamFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes dreamDrift{0%{transform:translateX(-2%)}100%{transform:translateX(2%)}}
+@keyframes quoteRise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.video-single-page:before,.video-single-page .video-single-frame,.video-single-page .quote-bubble{animation:none}}
+
+
+/* Scratch-to-reveal surprise cards: romantic foil, sparkles and responsive video frame. */
+.video-single-page .video-single-frame{position:relative;isolation:isolate;overflow:hidden;border-radius:20px;max-width:100%;}
+.video-single-page .video-single-frame video{display:block;width:100%;height:auto;max-height:62vh;object-fit:contain;background:#170916;border-radius:inherit;}
+.scratch-cover{position:absolute;inset:0;z-index:5;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair;border-radius:inherit;transition:opacity .55s ease,transform .55s ease;}
+.scratch-cover.is-cleared{opacity:0;transform:scale(1.025);pointer-events:none;}
+.scratch-hint{position:absolute;z-index:6;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88%,330px);padding:16px 17px;text-align:center;border:1px solid #fff9;border-radius:22px;background:linear-gradient(135deg,#fff0f8eF,#ffd4e9e8 48%,#f8a9d1e8);color:#7b1248;box-shadow:0 10px 36px #7a174d45,inset 0 1px 0 #fff;pointer-events:none;transition:opacity .35s ease,transform .35s ease;}
+.scratch-hint strong{display:block;font-size:1.02rem;line-height:1.4;text-shadow:0 1px #fff;}
+.scratch-hint small{display:block;margin-top:6px;font-size:.78rem;line-height:1.4;}
+.scratch-hint .scratch-heart{display:block;font-size:2rem;margin-bottom:5px;filter:drop-shadow(0 2px 6px #f15ca6);animation:scratchHeartBeat 1.25s ease-in-out infinite;}
+.scratch-hint.is-scratching{transform:translate(-50%,-50%) scale(.96);opacity:.75;}
+.scratch-hint.is-cleared{opacity:0;transform:translate(-50%,-50%) scale(1.12);}
+@keyframes scratchHeartBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+.dream-romantic-actions{margin-top:18px;padding:12px;border-radius:22px;background:linear-gradient(135deg,#fff0f8,#ffe0ef,#fff7fb);border:1px solid #f2b5d2;box-shadow:0 8px 25px #d44e8d22;}
+.dream-romantic-button{background:linear-gradient(135deg,#ff4f9a,#d51a71 52%,#a50b59)!important;color:white!important;border:1px solid #ffc8e1!important;box-shadow:0 6px 20px #d51a7160, inset 0 1px 0 #ffffff88!important;animation:romanticPulse 2s ease-in-out infinite;}
+@keyframes romanticPulse{0%,100%{transform:translateY(0);filter:saturate(1);box-shadow:0 6px 20px #d51a7160,0 0 0 0 #ff72b544}50%{transform:translateY(-2px);filter:saturate(1.12);box-shadow:0 8px 26px #d51a7180,0 0 0 5px #ff72b51a}}
+.final-secret-video .scratch-hint{background:linear-gradient(135deg,#fff3fa,#ffd4e8 35%,#f8b1d5 70%,#fff0f8);border:1px solid #fff;box-shadow:0 0 0 3px #f7b5d566,0 12px 42px #7a174d55,inset 0 1px 0 #fff;}
+@media(max-width:600px){.scratch-hint{padding:12px 13px;width:86%;}.scratch-hint strong{font-size:.92rem}.scratch-hint small{font-size:.72rem}.video-single-page .video-single-frame video{max-height:54vh}.dream-romantic-actions{padding:8px}.dream-romantic-button{width:100%;}}
+@media(prefers-reduced-motion:reduce){.scratch-hint .scratch-heart,.dream-romantic-button{animation:none!important}.scratch-cover,.scratch-hint{transition:none!important}}
+
+</style>
+<style id="ashu-tag-only-final">
+/* Only the Ashu signature tag is restyled here. Background/hearts and all page content remain untouched. */
+.signature{position:fixed!important;isolation:isolate!important;overflow:hidden!important;box-sizing:border-box!important;padding:9px 15px 9px 19px!important;border:1px solid transparent!important;border-radius:12px 22px 12px 22px!important;background:linear-gradient(#fff8fc,#ffd4e9) padding-box,conic-gradient(from var(--ashu-angle,0deg),#ff2f98,#fff6fc,#ff72bd,#a70058,#fff,#ff2f98) border-box!important;color:#8b064a!important;font-weight:900!important;letter-spacing:.25px!important;text-shadow:0 1px #fff,0 0 8px #ff4ba4aa!important;box-shadow:0 0 0 2px #ff79ba55,0 0 17px 4px #ff238b88,0 5px 18px #9e075c66,inset 0 1px 0 #fff!important;animation:ashuSignatureLift 2.4s ease-in-out infinite,ashuSignatureBorder 4s linear infinite!important}
+.signature:before{content:'✦  ✧'!important;position:absolute!important;left:5px!important;top:-5px!important;font-size:11px!important;letter-spacing:15px!important;color:#ff168b!important;text-shadow:0 0 5px #fff,0 0 11px #ff168b,0 0 18px #ff168b!important;pointer-events:none!important;animation:ashuSignatureSpark 1.25s ease-in-out infinite alternate!important}
+.signature:after{content:''!important;position:absolute!important;top:-60%!important;bottom:-60%!important;left:-80%!important;width:48%!important;background:linear-gradient(90deg,transparent,#fff9 25%,#fff 50%,#fff9 70%,transparent)!important;transform:skewX(-24deg)!important;pointer-events:none!important;animation:ashuSignatureSweep 2.6s ease-in-out infinite!important}
+@keyframes ashuSignatureLift{0%,100%{transform:translateY(0) scale(1);box-shadow:0 0 0 2px #ff79ba55,0 0 17px 4px #ff238b88,0 5px 18px #9e075c66,inset 0 1px 0 #fff}50%{transform:translateY(-2px) scale(1.045);box-shadow:0 0 0 3px #ff9bce99,0 0 26px 8px #ff168bbb,0 8px 24px #9e075c88,inset 0 1px 0 #fff}}
+@keyframes ashuSignatureBorder{to{--ashu-angle:360deg}}
+@keyframes ashuSignatureSpark{from{opacity:.5;transform:scale(.82) rotate(-8deg)}to{opacity:1;transform:scale(1.2) rotate(12deg)}}
+@keyframes ashuSignatureSweep{0%,22%{left:-80%;opacity:0}38%{opacity:1}72%,100%{left:140%;opacity:0}}
+@media(prefers-reduced-motion:reduce){.signature,.signature:before,.signature:after{animation:none!important}}
+</style>
+<style id="video-layout-and-romantic-entry-fix">
+/* Focused layout fix for the fifth video (page 28) and the final surprise (page 30). */
+.video-single-page{box-sizing:border-box;min-height:0;}
+.video-single-page .video-single-frame{width:100%;max-width:560px;margin:8px auto 10px;flex:0 0 auto;}
+.video-single-page .video-single-frame video{width:100%;max-width:100%;height:auto;max-height:40dvh;object-fit:contain;}
+.video-single-page .quote-bubble{width:100%;max-width:560px;margin:8px auto;padding:12px 15px;box-sizing:border-box;}
+.video-single-page .reaction-buttons,.video-single-page .actions{width:100%;max-width:560px;margin-left:auto;margin-right:auto;flex:0 0 auto;}
+.video-single-page .reaction-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;}
+.video-single-page .reaction-buttons button{min-width:0;white-space:normal;}
+.video-page-28,.video-page-30{justify-content:flex-start!important;align-items:center!important;overflow-y:auto!important;overscroll-behavior:contain;padding-top:48px!important;padding-bottom:22px!important;gap:4px;}
+.video-page-28 .video-surprise-icon,.video-page-30 .video-surprise-icon{font-size:clamp(2.5rem,9vw,4.2rem);margin:0 0 2px;}
+.video-page-28 h2,.video-page-30 h2{width:100%;max-width:560px;margin:5px auto 8px;line-height:1.32;}
+.video-page-28 .final-surprise-intro,.video-page-30 .final-surprise-intro{width:100%;max-width:560px;margin:5px auto 8px;}
+.video-page-28 .quote-bubble,.video-page-30 .quote-bubble{flex-shrink:0;line-height:1.6;}
+.video-page-28 .actions,.video-page-30 .actions{margin-top:10px;padding-bottom:8px;}
+.video-page-28 .scratch-cover,.video-page-30 .scratch-cover{touch-action:none;}
+.dream-start-button{position:relative;overflow:hidden!important;background:linear-gradient(115deg,#7e174a,#d21e72 34%,#ff5ca7 64%,#ffe0ef 82%,#c51a68)!important;background-size:220% 220%!important;color:#fff!important;border:1px solid #fff!important;border-radius:999px!important;padding:15px 22px!important;box-shadow:0 8px 24px #a10f5d66,0 0 0 3px #ffd1e755,inset 0 1px 0 #ffffffa8!important;text-shadow:0 1px 4px #6b103c66;animation:dreamEntryPulse 2.4s ease-in-out infinite,dreamEntryShine 5s linear infinite!important;}
+.dream-start-button:before{content:'♡';position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:1.15rem;color:#fff8;animation:dreamEntryHeart 1.5s ease-in-out infinite;pointer-events:none;}
+.dream-start-button:after{content:'✦';position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#fff;font-size:.95rem;text-shadow:0 0 10px #fff;animation:dreamEntrySpark 1.2s ease-in-out infinite alternate;pointer-events:none;}
+@keyframes dreamEntryPulse{0%,100%{transform:translateY(0) scale(1);box-shadow:0 8px 24px #a10f5d66,0 0 0 3px #ffd1e755}50%{transform:translateY(-2px) scale(1.025);box-shadow:0 12px 30px #a10f5d77,0 0 0 6px #ffd1e733}}
+@keyframes dreamEntryShine{0%{background-position:100% 50%}100%{background-position:-120% 50%}}
+@keyframes dreamEntryHeart{0%,100%{opacity:.55;transform:translateY(-50%) scale(.9)}50%{opacity:1;transform:translateY(-50%) scale(1.2)}}
+@keyframes dreamEntrySpark{from{opacity:.55;transform:translateY(-50%) rotate(0) scale(.8)}to{opacity:1;transform:translateY(-50%) rotate(24deg) scale(1.25)}}
+@media(max-width:600px){.video-page-28,.video-page-30{height:94dvh!important;padding:48px 15px 18px!important;border-radius:22px!important}.video-page-28 .video-single-frame video,.video-page-30 .video-single-frame video{max-height:34dvh}.video-page-28 .quote-bubble,.video-page-30 .quote-bubble{padding:10px 12px}.video-page-28 .reaction-buttons button,.video-page-30 .reaction-buttons button{padding:10px 12px;font-size:.88rem}.dream-start-button{width:100%;max-width:340px;padding:15px 25px!important;line-height:1.5;}}
+@media(max-height:700px){.video-page-28 .video-single-frame video,.video-page-30 .video-single-frame video{max-height:30dvh}.video-page-28 .video-surprise-icon,.video-page-30 .video-surprise-icon{font-size:2.3rem}.video-page-28 h2,.video-page-30 h2{font-size:1.2rem}}
+@media(prefers-reduced-motion:reduce){.dream-start-button,.dream-start-button:before,.dream-start-button:after{animation:none!important}}
+</style></head><body><div aria-hidden="true" class="top-progress"><span id="progressFill"></span></div><div class="signature">Tuza Ashu 🥺💗</div><div id="hearts"></div><div aria-label="फोटो मोठा पाहा" aria-modal="true" class="photo-lightbox" id="photoLightbox" onclick="closePhoto(event)" role="dialog"><button aria-label="बंद करा" onclick="closePhoto(event)" type="button">✕</button><img alt="आठवणीचा फोटो" id="lightboxImage"/></div><main id="app">
+<section class="page active"><div class="pagecount">१ / १०</div><div class="kicker">फक्त तुझ्यासाठी, अनिशू 💌</div><div class="heartbig">💗</div><h1>माझी एक छोटीशी,<br/>मनापासूनची विनंती…</h1><p>अनिशू, ही फक्त एक वेबसाइट नाहीये… माझ्या मनात साठलेल्या भावना तुला सांगायचा हा छोटासा प्रयत्न आहे. शेवटपर्यंत माझ्यासोबत राहशील ना? 🥹💕</p><div class="featured-memory"><img alt="आपला एकत्र फोटो" loading="lazy" src="https://iili.io/nj75o1s.md.png"/><small>आपल्या सुंदर आठवणींची सुरुवात 💗</small></div><div class="pill">🌸 खूप सारा प्रेमळपणा</div><div class="actions"><button class="primary" onclick="next()">हो, सांग ना 💖</button></div></section>
+<section class="page"><div class="pagecount">२ / १०</div><div class="kicker">कदाचित इथूनच सुरुवात झाली… 🎂💗</div><div class="heartbig">🎂</div><h2>दर्शना च्या बर्थडेची ती संध्याकाळ आठवते?</h2><p>अनिशू, दर्शना चा बर्थडे आपण चक्रधर हॉटेलमध्ये सेलिब्रेट करत होतो ना… सगळे एकमेकांना केक लावत होते, चेहऱ्यावर केक लागला होता आणि त्या गोंधळात मी तुला पुसायला रुमाल दिला. तो क्षण तेव्हा कदाचित साधा वाटला असेल, पण नंतर मागे वळून पाहताना वाटतं—आपल्या गोष्टीची सुरुवात कदाचित तिथूनच हळूहळू झाली. 🥹💗</p><div class="pill">🎂 केक • रुमाल • एक छोटीशी आठवण</div><div class="actions"><button class="secondary" onclick="prev()">← मागे</button><button class="primary" onclick="next()">पुढची आठवण 💌</button></div></section>
+<section class="page warud-memory-page"><div class="pagecount">३ / २३</div><div class="kicker">गजानन महाराज मंदिर, वरूड — तुझ्या भेटीची आठवण 🌿💗</div><div class="heartbig">🎁</div><h2>अनिशू, तू माझ्यासाठी किती प्रेमाने सगळं केलं होतंस…</h2><p>अनिशू, आठवतंय का गं? तू मला गजानन महाराजांच्या मंदिरात, वरूडला बोलावलं होतंस. त्या भेटीत तू माझ्यासाठी इतक्या साऱ्या भेटवस्तू आणल्या होत्यास. 🥹💗 तू स्वतःच्या हाताने लिहिलेल्या कितीतरी चिठ्ठ्यांमध्ये सुंदर quotes लिहून दिले होतेस. त्यासोबत माझ्यासाठी एक फोटोफ्रेम, लाल रंगाची पाण्याची बाटली, एक pocket आणि एक keychain सुद्धा दिलं होतंस. या सगळ्या गोष्टी मी आजही जपून ठेवल्या आहेत, कारण त्या फक्त gifts नव्हत्या—त्यात तुझं प्रेम आणि माझ्यासाठी घेतलेली मेहनत होती. ❤️</p><div class="memory-grid"><div class="memory-card"><span>💌</span><b>तुझ्या चिठ्ठ्या</b><small>माझ्यासाठी स्वतः लिहिलेले quotes</small></div><div class="memory-card"><span>🖼️</span><b>फोटोफ्रेम</b><small>तू प्रेमाने दिलेली आठवण</small></div><div class="memory-card"><span>❤️</span><b>लाल बाटली</b><small>आणि तुझ्या दिलेल्या छोट्या भेटी</small></div></div><p>मग आपण श्रीरामच्या पाणीपुरीवाल्याकडे पाणीपुरी खाल्ली होती. मंदिरात तुझा हात हातात घ्यावा असं मनात खूप वाटत होतं, पण मी तुझा हात धरला नाही. तरी त्या क्षणी मनात खूप भावना होत्या. तुझं माझ्यावरचं प्रेम आणि माझी काळजी मला खूप सुंदर वाटली. तू दिलेल्या भेटवस्तू मला खूप आवडल्या होत्या, अनिशू. 🥹💕</p><div class="photo-strip"><div class="polaroid"><div class="photo-placeholder"><img alt="अनिशूने हाताने लिहिलेल्या चिठ्ठ्या आणि quotes" loading="lazy" src="https://imgh.in/host/v82h2d"/></div><small>तुझ्या हाताने लिहिलेल्या चिठ्ठ्या 💌</small></div><div class="polaroid"><div class="photo-placeholder"><img alt="अनिशूने बनवलेलं नोव्हेंबरचं खास calendar" loading="lazy" src="https://imgh.in/host/xz00vf"/></div><small>नोव्हेंबरचं खास calendar 🗓️💗</small></div><div class="polaroid"><div class="photo-placeholder"><img alt="Dear Best Friend Jerry and Tom चिठ्ठी" loading="lazy" src="https://imgh.in/host/x73rdo"/></div><small>Dear Best Friend — Jerry आणि Tom 💙</small></div></div><p>शेवटच्या सेमिस्टरमध्ये माझ्या project report चं कामही तू सांभाळलं होतंस. माझं काम तू इतक्या मनापासून केलंस, ते मी विसरणार नाही. राधाच्या लग्नात कॉलेज संपत आलंय म्हणून तुला भेटायला आलो होतो; तुझ्यासोबत फोटो काढला आणि तू माझ्या बाजूला पाच मिनिटं जरी बसली होतीस, तरी तो वेळ मला खूप खास वाटला. 🥹📸</p><p>आणि तू प्राचीच्या घरी आली होतीस ना—तेव्हा तुझा look खरंच खूप छान दिसत होता! अशा कितीतरी छोट्या छोट्या आठवणी आहेत, अनिशू. प्रत्येक गोष्ट वेगळी आहे, पण सगळ्यांमध्ये तू आहेस. तू दिलेल्या चिठ्ठ्या, gifts आणि त्या दिवसाच्या भावना मी आजही जपून ठेवल्या आहेत. धन्यवाद गं, माझ्यासाठी एवढं सगळं केल्याबद्दल. 💗🌷</p><div class="pill">चिठ्ठ्या • भेटवस्तू • पाणीपुरी • project report • राधाच्या लग्नातला फोटो 💌</div><div class="actions"><button class="secondary" onclick="prev()">← मागे</button><button class="primary" onclick="next()">पुढची आठवण 💗</button></div><div class="note photo-hint">✨ 📸 फोटोला हलकेच टॅप कर… तो मोठा होऊन तुला अजून जवळून दिसेल! 💗 ✨</div></section>
+<section class="page"><div class="pagecount">३ / १०</div><div class="kicker">हळूहळू जवळ येत गेलो… 🌙</div><div class="heartbig">💬</div><h2>लेट नाईट चॅट्सपासून मनातल्या गोष्टींपर्यंत</h2><p>त्या दिवसानंतर आपलं बोलणं हळूहळू वाढत गेलं. लेट नाईट चॅट्स सुरू झाल्या, गप्पा वाढल्या आणि नकळत एकमेकांबद्दलचं आकर्षणही वाढत गेलं. मी खूप इंट्रोव्हर्ट आहे, अनिशू; पण तुझ्यावर विश्वास ठेवून मी मनातल्या कितीतरी गोष्टी तुझ्याशी शेअर केल्या. तुझ्यासोबत बोलताना मला स्वतःसारखं राहता आलं, मन मोकळं करता आलं. तू मला खूप बोलायला शिकवलंस आणि माझ्या आयुष्यातल्या अनेक गोष्टींकडे नव्याने बघायला शिकवलंस. ❤️</p><div class="actions"><button class="secondary" onclick="prev()">← मागे</button><button class="primary" onclick="next()">आणखी मनातलं… 🫶🏻</button></div></section>
+<section class="page"><div class="pagecount">४ / १०</div><div class="kicker">तू माझ्या आयुष्यात आलीस… 🤍</div><div class="heartbig">🌷</div><h2>तुझ्या साथीसाठी आणि प्रयत्नांसाठी धन्यवाद</h2><p>बीसीएचे दिवस तुझ्याशिवाय माझ्यासाठी इतके खास झाले नसते. तू मला खूप सपोर्ट दिलास, अनेक गोष्टी शिकवल्यास आणि माझ्यावर विश्वास ठेवून माझ्याशी खूप काही शेअर केलंस. आपल्या क्लासमध्ये आपण वेगवेगळे असलो, आपल्या आयुष्यात वेगवेगळ्या जबाबदाऱ्या असल्या, तरी आपलं नातं आणि आपले प्रयत्न माझ्यासाठी खूप मोलाचे आहेत. मी तुझा आदर करतो, अनिशू. कधी कधी मी उलट बोललो, जास्त भाव खाल्ला किंवा चुकीचं वागलो—याची मला मनापासून खंत आहे. माझं प्रेम फक्त शब्दांत नाही, तर पुढे माझ्या वागण्यातूनही दिसावं, अशी माझी इच्छा आहे. 🥹💗</p><div class="actions"><button class="secondary" onclick="prev()">← मागे</button><button class="primary" onclick="next()">वरूडची आठवण 🌿</button></div></section>
+<section class="page"><div class="pagecount">५ / १०</div><div class="kicker">वरूडची आपली खास भेट 🌿🍜</div><div class="heartbig">🫶🏻</div><h2>नूडल्स खाताना आपण एकमेकांच्या डोळ्यांत पाहत होतो…</h2><p>अनिशू, तुला आठवतंय का—तू मला वरूडला भेटायला बोलावलं होतंस आणि मी पहिल्यांदा आलो होतो. तिथे गाय जवळ होती, म्हणून मी तुझा हात धरून तुला बाजूला घेतलं होतं. मग आपण नूडल्स खाल्ले, ज्यूस प्यायलो… आणि नूडल्स खाताना आपण दोघं एकमेकांच्या डोळ्यांत बघत होतो. 🥹❤️ त्या क्षणात किती काही न बोलताही जाणवत होतं ना? मैत्री आणि बेस्टफ्रेंडच्या पुढे आपल्या नात्यात जी हळूवार जवळीक तयार होत गेली, त्या आठवणींपैकी हा क्षण माझ्यासाठी खूप खास आहे.</p><div class="memory-grid"><div class="memory-card"><span>🐄</span><b>तो छोटासा क्षण</b><small>हात धरून बाजूला घेणं</small></div><div class="memory-card"><span>🍜</span><b>एकत्र नूडल्स</b><small>समोरासमोर बसून खाणं</small></div><div class="memory-card"><span>👀</span><b>नजरेतली गोष्ट</b><small>एकमेकांच्या डोळ्यांत पाहणं</small></div></div><div class="actions"><button class="secondary" onclick="prev()">← मागे</button><button class="primary" onclick="next()">आणखी एक आठवण 💗</button></div></section>
+<section class="page"><div class="pagecount">६ / १०</div><div class="kicker">एक सुंदर आठवण 🌷</div><div class="heartbig">🫶🏻</div><h2>आपली ४ जुलैची भेट आठवते?</h2><p>आपण ४ जुलैला भेटलो होतो ना… त्या भेटीची आठवण अजूनही माझ्या मनात खूप खास आहे. तुझ्यासोबत घालवलेला तो वेळ पुन्हा अनुभवावासा वाटतो. तुझ्याशी बोलणं, तुला समोर पाहणं, आणि त्या क्षणांना मनात जपून ठेवणं… माझ्यासाठी खूप मोलाचं आहे. 💗</p><div class="actions"><button class="secondary" onclick="prev()">← मागे</button><button class="primary" onclick="next()">पुढे वाच ना 🌸</button></div></section>
+<section class="page"><div class="pagecount">३ / १०</div><div class="kicker">मनातली इच्छा 💞</div><div class="heartbig">🥺</div><h2>मला पुन्हा तुझी भेट हवी आहे…</h2><p>मला तुझ्यासोबत पुन्हा एकदा वेळ घालवायचा आहे, अनिशू. तुझ्यासमोर बसून मनसोक्त गप्पा मारायच्या आहेत. कितीही छोटा वेळ मिळाला तरी तो तुझ्यासोबत असावा असं मनापासून वाटतंय. म्हणूनच तुला इतक्या प्रेमाने सांगतोय… दिवाळीच्या आधी आपण नागपूरला भेटूया ना, प्लीज. 🩷</p><div class="actions"><button class="secondary" onclick="prev()">← मागे</button><button class="primary" onclick="next()">माझं ऐक ना 💗</button></div></section>
+<section class="page"><div class="pagecount">४ / १०</div><div class="kicker">एक मनापासूनची विनंती 💌</div><div class="heartbig">🌷</div><h2>अनिशू, प्लीज माझ्यासाठी ये ना…</h2><p>मला माहीत आहे की तुझीही कामं, अडचणी आणि विचार असतील. मी ते समजून घ्यायचा प्रयत्न करेन. पण शक्य असेल तर, माझ्यासाठी थोडासा वेळ काढून दिवाळीच्या आधी नागपूरला भेटायला ये ना. तुझी भेट माझ्यासाठी खूप आनंदाची गोष्ट असेल. मी ही इच्छा खूप दिवसांपासून मनात जपली आहे. 🥹💖</p><div class="actions"><button class="secondary" onclick="prev()">← मागे</button><button class="primary" onclick="next()">आणखी एक गोष्ट… 💞</button></div></section>
+<section class="page"><div class="pagecount">५ / १०</div><div class="kicker">आपल्या जुन्या आठवणी… 🎞️</div><div class="heartbig">🩷</div><h2>बीसीएपासून मनात साठलेलं…</h2><div class="memory-grid"><div class="memory-card"><span>📚</span><b>बीसीएचे दिवस</b><small>तुझे असाइनमेंट्स लिहिण्याचे ते दिवस…</small></div><div class="memory-card"><span>🚌</span><b>टीसीएस परीक्षेचा प्रवास</b><small>बसचा तो क्षण आणि हातात हात…</small></div><div class="memory-card"><span>🌿</span><b>इंडस्ट्रियल टूर</b><small>लपून तुला पाहण्याची ती आठवण…</small></div></div><p>या छोट्या-छोट्या आठवणी माझ्यासाठी आजही खास आहेत, अनिशू. त्या दिवसांची आठवण आली की नकळत तुझी आठवण येते. 💗</p><div class="photo-strip"><div class="polaroid"><div class="photo-placeholder"><img alt="एकमेकांकडे पाहतानाचा फोटो" loading="lazy" src="https://iili.io/nj75qXt.md.jpg"/></div><small>नजरेतली गोष्ट 🥹</small></div><div class="polaroid"><div class="photo-placeholder"><img alt="अनिशूचा सुंदर फोटो" loading="lazy" src="https://iili.io/nj75BLX.md.jpg"/></div><small>माझी गोड अनिशू 🌸</small></div><div class="polaroid"><div class="photo-placeholder"><img alt="एकत्र फिरतानाचा फोटो" loading="lazy" src="https://iili.io/nj75nBn.md.jpg"/></div><small>एक सुंदर आठवण 💗</small></div></div><div class="note">आपल्या फोटोंमधल्या आठवणी जपून ठेवण्यासाठी ही छोटीशी गॅलरी 📸💗</div><div class="actions"><button class="secondary" onclick="prev()">← मागे</button><button class="primary" onclick="next()">आणखी एक गोष्ट सांगायची आहे… 💌</button></div></section>
+<section class="page"><div class="pagecount">६ / १०</div><div class="kicker">मनापासून माफी… 🥺</div><div class="heartbig">🤍</div><h2>मी तुला दुखावलं, याची खंत आहे</h2><p>अनिशू, तू माझ्यासाठी रडलीस हे आठवलं की मनाला खूप वाईट वाटतं. मी तुला दुखावलं, काही गोष्टी चुकीच्या केल्या—याचा मला खूप regret आहे. त्यासाठी मनापासून माफी मागतो. फक्त “सॉरी” म्हणणं पुरेसं नसतं, हे मला कळतं; माझ्या वागण्यातूनही ते दाखवायचा प्रयत्न करेन. तुझ्या भावना आणि तुझा निर्णय मी आदराने ऐकेन. 🤍</p><div class="actions"><button class="secondary" onclick="prev()">← मागे</button><button class="primary" onclick="next()">आणखी एक मनातलं… 💗</button></div></section>
+<section class="page"><div class="pagecount">७ / १०</div><div class="kicker">मनातलं खरं सांगतोय 💓</div><div class="heartbig">💘</div><h2>तुझ्यासोबतचे क्षण मला जपायचे आहेत</h2><p>मला महागड्या भेटवस्तू नकोत, मोठे प्लॅन्स नकोत… फक्त तुझ्यासोबत थोडा वेळ हवा आहे. तुझं हसणं पाहायचंय, तुझ्या जवळ बसून बोलायचंय, आणि आपल्यासाठी अजून एक गोड आठवण तयार करायची आहे. दिवाळी येण्याआधी ही भेट झाली तर माझं मन खूप आनंदी होईल. 💗✨</p><div class="actions"><button class="secondary" onclick="prev()">← मागे</button><button class="primary" onclick="next()">प्लीज, अजून ऐक ना 🥺</button></div></section>
+<section class="page"><div class="pagecount">८ / १०</div><div class="kicker">माझी गोडशी विनंती 🌹</div><div class="heartbig">🩷</div><h2>एकदा विचार करून बघशील?</h2><p>मी तुला हट्टाने किंवा दबाव टाकून काही करायला सांगत नाहीये. मला फक्त माझ्या मनातली इच्छा तुझ्यापर्यंत पोहोचवायची आहे. तुझ्यासाठी जे शक्य आणि सोयीचं असेल ते आपण मिळून ठरवूया. पण जर जमू शकत असेल ना, तर प्लीज माझ्यासाठी दिवाळीच्या आधी नागपूरला भेटायला ये. तुझी भेट माझ्यासाठी खूप खास असेल. 🫶🏻</p><div class="actions"><button class="secondary" onclick="prev()">← मागे</button><button class="primary" onclick="next()">शेवटची काही पानं 💕</button></div></section>
+<section class="page"><div class="pagecount">९ / १०</div><div class="kicker">फक्त तू आणि मी 💗</div><div class="heartbig">💑</div><h2>४ जुलैसारखी अजून एक आठवण बनवूया?</h2><p>आपण पुन्हा भेटलो, थोडं हसलो, मनसोक्त बोललो, आणि एकमेकांसोबत सुंदर वेळ घालवला… एवढीशीच तर इच्छा आहे माझी. अनिशू, प्लीज माझ्यासाठी ये ना. दिवाळीच्या आधी नागपूरला भेटूया. तुझं उत्तर काहीही असो, तुझं म्हणणं मी ऐकेन; पण माझी ही छोटीशी इच्छा तू मनापासून विचारात घेशील, एवढीच अपेक्षा आहे. 💖</p><div class="actions"><button class="secondary" onclick="prev()">← मागे</button><button class="primary" onclick="next()">माझं शेवटचं पत्र 💌</button></div></section>
+<section class="page"><div class="pagecount">१० / १५</div><div class="kicker">आपल्या आठवणींचा छोटासा प्रवास 🎞️</div><div class="heartbig">🌷</div><h2>काही क्षण मनात कायम राहतात…</h2><div class="timeline"><div class="timeline-item"><div class="icon">📚</div><div><b>बीसीएचे दिवस</b><small>असाइनमेंट्स, अभ्यास आणि नकळत वाढत गेलेली ओढ… त्या दिवसांची आठवण अजूनही खास आहे.</small></div></div><div class="timeline-item"><div class="icon">🚌</div><div><b>टीसीएस परीक्षेचा दिवस</b><small>बसचा तो क्षण आणि हातात हात घेतल्याची आठवण मनात जपून ठेवली आहे.</small></div></div><div class="timeline-item"><div class="icon">🌿</div><div><b>इंडस्ट्रियल टूर</b><small>तुला लपून बघायचो ते क्षण आठवले की चेहऱ्यावर नकळत हसू येतं.</small></div></div></div><p>आपल्या आठवणी परिपूर्ण नसल्या तरी त्या माझ्यासाठी खऱ्या आणि मोलाच्या आहेत, अनिशू. 💗</p><div class="actions"><button class="secondary" onclick="prev()">← मागे</button><button class="primary" onclick="next()">पुढचं पान 💌</button></div></section>
+<section class="page"><div class="pagecount">११ / १५</div><div class="kicker">एक छोटंसं गुपित पत्र 💌</div><div class="heartbig">✉️</div><h2>अनिशू, हे पत्र फक्त तुझ्यासाठी…</h2><p>पत्र उघडण्यासाठी खालील बटण दाब. मी मनातल्या काही गोष्टी तुझ्याशी शांतपणे शेअर करायच्या आहेत. 🥹</p><button class="primary letter-toggle" onclick="toggleLetter()">💗 माझं पत्र उघड</button><div class="secret-letter" id="secretLetter"><p>अनिशू, मी तुला BCA पासून मनापासून पसंत करतो. आपल्या जुन्या आठवणी माझ्यासाठी आजही खास आहेत. मी तुला दुखावलं, त्याची मला खूप खंत आहे आणि त्याबद्दल मनापासून माफी मागतो.</p><p>मी भूतकाळ बदलू शकत नाही, पण माझ्या चुका समजून घेऊन पुढे अधिक काळजीपूर्वक वागण्याचा प्रयत्न करू शकतो. मी तुला खूप मिस करतो. तुझ्याशी पुन्हा शांतपणे बोलावं आणि शक्य असेल तर दिवाळीच्या आधी नागपूरला भेटावं, एवढीच माझी इच्छा आहे. ❤️</p><p>तुला जे वाटतं ते मोकळेपणाने सांग. तुझं उत्तर मी आदराने ऐकेन.</p><p style="text-align:right">— तुझा Ashu 🥺💗</p></div><div class="actions"><button class="secondary" onclick="prev()">← मागे</button><button class="primary" onclick="next()">पुढे 💞</button></div></section>
+<section class="page"><div class="pagecount">१२ / १५</div><div class="kicker">माझ्या मनातलं खरं… 🤍</div><div class="heartbig">🥺</div><h2>मला माझ्या चुका समजून घ्यायच्या आहेत</h2><div class="promise-card"><p>तुला दुखावल्याबद्दल मला खरंच वाईट वाटतं. फक्त माफी मागून सगळं लगेच ठीक होईल असं मी गृहीत धरत नाही.</p><p>तू काय अनुभवलीस ते ऐकायला, तुझ्या भावना समजून घ्यायला आणि माझ्या वागण्यात बदल दाखवायला मी तयार आहे. तुला वेळ हवा असेल, तर तोही मी आदराने स्वीकारेन. 🤍</p></div><p>तुझ्यावर प्रेम आहे म्हणूनच तुझ्या मनालाही महत्त्व द्यायचं आहे. 💗</p><div class="actions"><button class="secondary" onclick="prev()">← मागे</button><button class="primary" onclick="next()">आणखी एक पान 🌸</button></div></section>
+<section class="page"><div class="pagecount">१३ / १५</div><div class="kicker">नागपूरची एक छोटीशी आशा 🌆</div><div class="heartbig">🌙</div><h2>दिवाळीच्या आधी भेटूया का?</h2><p>माझ्या मनात एक साधीशी इच्छा आहे—आपण दोघांना सोयीचं असेल असा वेळ ठरवून नागपूरला भेटावं. मोठा प्लॅन नको; थोड्या गप्पा, एकत्र घालवलेला वेळ आणि एक सुंदर आठवण पुरेशी आहे. 🩷</p><div class="pill">☕ शांत गप्पा • 🌆 नागपूरची भेट • 💗 एक नवी आठवण</div><p>तुला शक्य नसेल किंवा तू तयार नसशील, तरी तू मोकळेपणाने सांगू शकतेस. मला तुझं खरं उत्तर महत्त्वाचं आहे. 🫶🏻</p><div class="actions"><button class="secondary" onclick="prev()">← मागे</button><button class="primary" onclick="next()">तुझं मत सांगशील? 💌</button></div></section>
+<section class="page"><div class="pagecount">१४ / १५</div><div class="kicker">तुझं उत्तर माझ्यासाठी महत्त्वाचं आहे 💗</div><div class="heartbig">🫶🏻</div><h2>अनिशू, तुला काय वाटतं?</h2><p>घाई नाही गं. तुला जे खरंच वाटतं तेच सांग. तुझं उत्तर काहीही असलं तरी ते ऐकण्याचा आणि आदर करण्याचा मी प्रयत्न करेन. ❤️</p><div class="actions"><button class="primary reply-choice" onclick="reply('yes')">हो, आपण प्लॅन करूया ❤️</button><button class="secondary reply-choice" onclick="reply('talk')">आधी बोलूया 🥹</button><button class="secondary reply-choice" onclick="reply('time')">मला थोडा वेळ हवा 🌸</button></div><div aria-live="polite" class="reply-result" id="replyResult"></div><div class="actions"><button class="secondary" onclick="prev()">← मागे</button><button class="primary" onclick="next()">शेवटचं पान 💌</button></div></section>
+<section class="page"><div class="pagecount">१५ / १८</div><div class="kicker">वरूडची ती पहिली भेट 🌿💗</div><div class="heartbig">🐄</div><h2>अनिशू, आठवतंय का गं वरूडला बोलावलं होतंस?</h2><p>अनिशू, आठवतंय का तू मला वरूडला भेटायला बोलावलं होतंस आणि मग मी पहिल्यांदा तिथे आलो होतो? 🥹 त्या दिवशी मी तुला हात धरून बाजूला ओढलं होतं, कारण जवळ गाय होती. तो छोटासा क्षण आजही आठवतो आणि मनात हसू येतं. 💗</p><div class="memory-grid"><div class="memory-card"><span>🐄</span><b>तो छोटासा क्षण</b><small>तुला बाजूला घेतलं होतं…</small></div><div class="memory-card"><span>🍜</span><b>नूडल्स</b><small>आपण एकत्र खाल्लेले नूडल्स</small></div><div class="memory-card"><span>🧃</span><b>ज्यूस</b><small>एकत्र ज्यूस प्यायलेलो तो वेळ</small></div></div><p>मोठं काही घडलं नव्हतं गं, पण तुझ्यासोबतचे ते साधे क्षणही माझ्यासाठी खूप खास झाले. पुन्हा कधीतरी असेच निवांत क्षण मिळावेत असं वाटतं. ❤️</p><div class="actions"><button class="secondary" onclick="prev()">← मागे</button><button class="primary" onclick="next()">ती आठवण अजून आहे… 💞</button></div></section>
+<section class="page"><div class="pagecount">१६ / १८</div><div class="kicker">मला तुझ्यासोबत वेळ घालवायचाय 🫶🏻</div><div class="heartbig">⏳</div><h2>मला तुझ्यासोबत खूप वेळ घालवावासा वाटतो</h2><p>अनिशू, मला तुझ्यासोबत बसून निवांत गप्पा मारायच्या आहेत, एकत्र हसायचं आहे, काही खायचं-प्यायचं आहे आणि फोन बाजूला ठेवून थोडा वेळ फक्त आपण दोघांनी एकमेकांसाठी द्यायचा आहे. प्रत्येक क्षण परफेक्ट असण्याची गरज नाही; तू जवळ असलीस आणि आपण मनमोकळं बोललो, तरी मला खूप छान वाटेल. 🥹💗</p><div class="promise-card"><p>तुझ्यासोबत असताना माझं मन हलकं होतं. तू असलीस की टेन्शन कमी झाल्यासारखं वाटतं. मला तुझ्यावर माझं ओझं टाकायचं नाही—फक्त तुझ्यासोबत शांत, छान वेळ शेअर करायचा आहे. 🌸</p></div><div class="actions"><button class="secondary" onclick="prev()">← मागे</button><button class="primary" onclick="next()">तुझ्यासाठीही एक गोष्ट… 💌</button></div></section>
+<section class="page"><div class="pagecount">१७ / १८</div><div class="kicker">तुझी काळजी वाटते, अनिशू 🤍</div><div class="heartbig">🌷</div><h2>तूही स्वतःची काळजी घे गं</h2><p>मला माहीत आहे, रोज काम करून आणि जॉबचा ताण सांभाळून तूही थकत असशील. अनिशू, प्लीज स्वतःवर थोडी दया कर, मध्ये मध्ये विश्रांती घे आणि सगळा ताण एकटीने मनात ठेवू नकोस. तुझ्या मनातलं बोलावंसं वाटलं तर मी ऐकायला तयार आहे. मला तुझं हसणं आणि तू ठीक असणं महत्त्वाचं वाटतं. 💗</p><p>मला तुला भेटायची खूप इच्छा आहे गं. शक्य असेल आणि तुला सुरक्षित-सोयीचं वाटत असेल तर आपण भेटण्याचा प्लॅन करूया. घरच्यांशी किंवा कामाबाबत काही अडचण असेल तर स्वतःला अडचणीत टाकू नकोस, खोटं बोलून धोका पत्करू नकोस—निवांतपणे असा मार्ग शोधूया जो तुलाही योग्य वाटेल. ❤️</p><div class="actions"><button class="secondary" onclick="prev()">← मागे</button><button class="primary" onclick="next()">आता शेवटचं पान 💖</button></div></section>
+<section class="page"><div class="pagecount">१८ / १८</div><div class="kicker">खूप साऱ्या प्रेमाने… 💌</div><div class="heartbig">💖</div><h1>अनिशू, प्लीज भेटायला ये ना…</h1><p>४ जुलैची आपली भेट माझ्या मनात आहेच… आता दिवाळीच्या आधी नागपूरला पुन्हा भेटण्याची एक सुंदर आठवण बनवायची आहे. शक्य असेल तर माझ्यासाठी थोडासा वेळ काढ ना, प्लीज. तुझ्यासोबतचे क्षण माझ्यासाठी खूप खास आहेत. तू काय विचार करतेस ते मला सांग; आपण दोघांना सोयीचं होईल असं ठरवूया. 🥹💗</p><div class="pill">तुझ्यासाठी मनापासून केलेला हा प्रयत्न 🌸</div><div class="actions"><button class="secondary" onclick="prev()">← पुन्हा वाचायचंय</button><button aria-label="अनिशूसाठी प्रेमळ व्हिडिओ सरप्राइज सुरू करा" class="primary dream-start-button" onclick="next()">💘 आपल्या स्वप्नांची जादुई सफर सुरू कर ✨</button><button class="secondary pressme" onclick="celebrate()">💗 खूप सारा प्रेमळपणा 💗</button></div><p aria-live="polite" class="note" id="finalMsg"></p></section>
+<!-- Five individual video surprise pages -->
+<section class="page video-single-page">
+<div class="pagecount"></div><div class="kicker">अनिशूसाठी खास व्हिडिओ 1 / ७ 💗</div>
+<div class="video-surprise-icon">🎞️</div><h2>पहिलं स्वप्न… तुझ्यासोबत 💗</h2>
+<div class="video-single-frame"><video aria-label="अनिशूसाठी खास व्हिडिओ 1" controls="" controlslist="nodownload" playsinline="" preload="metadata"><source src="https://videotourl.com/videos/1792341618463-1379d882-72ad-4e85-b69c-a2eaf1d344ce.mp4" type="video/mp4"/>तुझ्या ब्राउझरमध्ये व्हिडिओ चालत नसेल तर <a href="https://videotourl.com/videos/1792341618463-1379d882-72ad-4e85-b69c-a2eaf1d344ce.mp4" rel="noopener" target="_blank">इथे उघड</a>.</video></div>
+<div class="quote-bubble"><p>“अनिशू, काही स्वप्नं डोळे मिटल्यावर दिसतात… पण माझं सगळ्यात सुंदर स्वप्न म्हणजे एक दिवस तुझ्यासोबत असे क्षण खऱ्या आयुष्यात जगणं. 🥹💗”</p></div><div class="reaction-prompt">हे स्वप्न तुला कसं वाटलं?</div>
+<div class="reaction-buttons"><button class="secondary reaction-choice" onclick="videoReact(1, '😂 अरे देवा, हसूच थांबत नाही!')">😂 हसू आलं</button><button class="secondary reaction-choice" onclick="videoReact(1, '🥹 हा क्षण गोड आहे!')">🥹 गोड आहे</button><button class="secondary reaction-choice" onclick="videoReact(1, '🔁 रिपीटवर लावते!')">🔁 पुन्हा बघेन</button></div>
+<div aria-live="polite" class="video-reaction-result" id="videoReaction1"></div><div class="actions"><button class="secondary" onclick="prev()">← मागे</button><button class="primary" onclick="next()">पुढचं सरप्राइज 😍</button></div></section>
+<section class="page video-single-page">
+<div class="pagecount"></div><div class="kicker">अनिशूसाठी खास व्हिडिओ 2 / ७ 💗</div>
+<div class="video-surprise-icon">🤣</div><h2>स्वप्नातला गोड वेडेपणा 😂</h2>
+<div class="video-single-frame"><video aria-label="अनिशूसाठी खास व्हिडिओ 2" controls="" controlslist="nodownload" playsinline="" preload="metadata"><source src="https://videotourl.com/videos/1792341721149-c86de98c-0734-4f43-85b6-051e55830063.mp4" type="video/mp4"/>तुझ्या ब्राउझरमध्ये व्हिडिओ चालत नसेल तर <a href="https://videotourl.com/videos/1792341721149-c86de98c-0734-4f43-85b6-051e55830063.mp4" rel="noopener" target="_blank">इथे उघड</a>.</video></div>
+<div class="quote-bubble"><p>“माझ्या स्वप्नांमध्येही तू असलीस की साधा क्षणसुद्धा खास होतो… आणि तुझं हसू आठवलं की माझा मूड आपोआप चांगला होतो! 😄🩷”</p></div><div class="reaction-prompt">हसू आलं ना?</div>
+<div class="reaction-buttons"><button class="secondary reaction-choice" onclick="videoReact(2, '😂 अरे देवा, हसूच थांबत नाही!')">😂 हसू आलं</button><button class="secondary reaction-choice" onclick="videoReact(2, '🥹 हा क्षण गोड आहे!')">🥹 गोड आहे</button><button class="secondary reaction-choice" onclick="videoReact(2, '🔁 रिपीटवर लावते!')">🔁 पुन्हा बघेन</button></div>
+<div aria-live="polite" class="video-reaction-result" id="videoReaction2"></div><div class="actions"><button class="secondary" onclick="prev()">← मागचा व्हिडिओ</button><button class="primary" onclick="next()">पुढचं सरप्राइज 😍</button></div></section>
+<section class="page video-single-page">
+<div class="pagecount"></div><div class="kicker">अनिशूसाठी खास व्हिडिओ 3 / ७ 💗</div>
+<div class="video-surprise-icon">💗</div><h2>मनात जपलेलं स्वप्न 🌙</h2>
+<div class="video-single-frame"><video aria-label="अनिशूसाठी खास व्हिडिओ 3" controls="" controlslist="nodownload" playsinline="" preload="metadata"><source src="https://videotourl.com/videos/1792341814708-b998121d-6bc1-4d2d-905f-63ebb35b7fb5.mp4" type="video/mp4"/>तुझ्या ब्राउझरमध्ये व्हिडिओ चालत नसेल तर <a href="https://videotourl.com/videos/1792341814708-b998121d-6bc1-4d2d-905f-63ebb35b7fb5.mp4" rel="noopener" target="_blank">इथे उघड</a>.</video></div>
+<div class="quote-bubble"><p>“मला मोठमोठ्या गोष्टी नकोत गं… कधीतरी तुझ्या शेजारी बसून, काहीही न करता, मनापासून हसता यावं—माझ्यासाठी तेच स्वप्न खूप मोठं आहे. 🫶🏻💞”</p></div><div class="reaction-prompt">हे स्वप्न मनाला भिडलं का?</div>
+<div class="reaction-buttons"><button class="secondary reaction-choice" onclick="videoReact(3, '😂 अरे देवा, हसूच थांबत नाही!')">😂 हसू आलं</button><button class="secondary reaction-choice" onclick="videoReact(3, '🥹 हा क्षण गोड आहे!')">🥹 गोड आहे</button><button class="secondary reaction-choice" onclick="videoReact(3, '🔁 रिपीटवर लावते!')">🔁 पुन्हा बघेन</button></div>
+<div aria-live="polite" class="video-reaction-result" id="videoReaction3"></div><div class="actions"><button class="secondary" onclick="prev()">← मागचा व्हिडिओ</button><button class="primary" onclick="next()">पुढचं सरप्राइज 😍</button></div></section>
+<section class="page video-single-page">
+<div class="pagecount"></div><div class="kicker">अनिशूसाठी खास व्हिडिओ 4 / ७ 💗</div>
+<div class="video-surprise-icon">😜</div><h2>थोडं फिल्मी, खूप खरं ✨</h2>
+<div class="video-single-frame"><video aria-label="अनिशूसाठी खास व्हिडिओ 4" controls="" controlslist="nodownload" playsinline="" preload="metadata"><source src="https://videotourl.com/videos/1792342144327-bff60dc5-65de-4644-84a6-1519d552aef9.mp4" type="video/mp4"/>तुझ्या ब्राउझरमध्ये व्हिडिओ चालत नसेल तर <a href="https://videotourl.com/videos/1792342144327-bff60dc5-65de-4644-84a6-1519d552aef9.mp4" rel="noopener" target="_blank">इथे उघड</a>.</video></div>
+<div class="quote-bubble"><p>“हो, माझी स्वप्नं थोडी फिल्मीसुद्धा आहेत! पण त्यातला सगळ्यात खरा भाग एकच—तुझ्या चेहऱ्यावरचं हसू आणि तुझ्यासोबत तयार होणारे सुंदर क्षण. 😌💗”</p></div><div class="reaction-prompt">किती फिल्मी वाटलं?</div>
+<div class="reaction-buttons"><button class="secondary reaction-choice" onclick="videoReact(4, '😂 अरे देवा, हसूच थांबत नाही!')">😂 हसू आलं</button><button class="secondary reaction-choice" onclick="videoReact(4, '🥹 हा क्षण गोड आहे!')">🥹 गोड आहे</button><button class="secondary reaction-choice" onclick="videoReact(4, '🔁 रिपीटवर लावते!')">🔁 पुन्हा बघेन</button></div>
+<div aria-live="polite" class="video-reaction-result" id="videoReaction4"></div><div class="actions"><button class="secondary" onclick="prev()">← मागचा व्हिडिओ</button><button class="primary" onclick="next()">पुढचं सरप्राइज 😍</button></div></section>
+<section class="page video-single-page video-page-28">
+<div class="pagecount"></div><div class="kicker">अनिशूसाठी खास व्हिडिओ 5 / ७ 💗</div>
+<div class="video-surprise-icon">🎁</div><h2>माझ्या स्वप्नांचा शेवट नव्हे… सुरुवात 🥹</h2>
+<div class="video-single-frame"><video aria-label="अनिशूसाठी खास व्हिडिओ 5" controls="" controlslist="nodownload" playsinline="" preload="metadata"><source src="https://videotourl.com/videos/1792342186074-b200aaf6-c3b2-4c95-bf29-03e95cd29d64.mp4" type="video/mp4"/>तुझ्या ब्राउझरमध्ये व्हिडिओ चालत नसेल तर <a href="https://videotourl.com/videos/1792342186074-b200aaf6-c3b2-4c95-bf29-03e95cd29d64.mp4" rel="noopener" target="_blank">इथे उघड</a>.</video></div>
+<div class="quote-bubble"><p>“हे व्हिडिओ फक्त कल्पना नाहीत, अनिशू… माझ्या मनातल्या छोट्या छोट्या स्वप्नांची झलक आहेत. कधी आपल्याला योग्य वाटलं, तर त्यातली काही स्वप्नं आपण आपल्या गतीने खऱ्या आठवणी बनवूया. तुझं मन आणि तुझा निर्णय माझ्यासाठी नेहमी महत्त्वाचा आहे. ❤️”</p></div><div class="reaction-prompt">हे स्वप्न तुझ्यापर्यंत पोहोचलं का?</div>
+<div class="reaction-buttons"><button class="secondary reaction-choice" onclick="videoReact(5, '😂 अरे देवा, हसूच थांबत नाही!')">😂 हसू आलं</button><button class="secondary reaction-choice" onclick="videoReact(5, '🥹 हा क्षण गोड आहे!')">🥹 गोड आहे</button><button class="secondary reaction-choice" onclick="videoReact(5, '🔁 रिपीटवर लावते!')">🔁 पुन्हा बघेन</button></div>
+<div aria-live="polite" class="video-reaction-result" id="videoReaction5"></div><div class="actions dream-romantic-actions"><button class="secondary" onclick="prev()">♡ मागच्या स्वप्नाकडे</button><button class="primary dream-romantic-button" aria-label="पुढचं सरप्राइज उघड" onclick="next()">💘 पुढचं सरप्राइज उघडूया ना, अनिशू? 🥹✨</button></div></section>
+<!-- Two additional dream surprises; the second new link is the final surprise. -->
+<section class="page video-single-page extra-dream-page">
+<div class="pagecount"></div><div class="kicker">अनिशूसाठी आणखी एक खास सरप्राइज • ६ / ७ 💗</div>
+<div class="video-surprise-icon">🌙</div><h2>आपल्या स्वप्नांना अजून एक सुंदर रंग… ✨</h2>
+<div class="video-single-frame"><video aria-label="अनिशूसाठी खास ड्रीम व्हिडिओ 6" controls="" controlslist="nodownload" playsinline="" preload="metadata"><source src="https://www.image2url.com/r2/default/videos/1792344724946-0e654200-54f1-48a7-96ce-551468bafa65.mp4" type="video/mp4"/>तुझ्या ब्राउझरमध्ये व्हिडिओ चालत नसेल तर <a href="https://www.image2url.com/r2/default/videos/1792344724946-0e654200-54f1-48a7-96ce-551468bafa65.mp4" rel="noopener" target="_blank">इथे उघड</a>.</video></div>
+<div class="quote-bubble"><p>“अनिशू, काही गोष्टी शब्दांत सांगण्यापेक्षा अनुभवायला जास्त सुंदर असतात… हे छोटंसं सरप्राइज पाहताना तुझ्या चेहऱ्यावर गोड हसू यावं, एवढीच इच्छा. आणि त्या हसण्यामागे माझं प्रेम तुला अलगद जाणवावं. 🥹💗”</p></div>
+<div class="reaction-prompt">हे सरप्राइज पाहून काय वाटलं? 💌</div>
+<div class="reaction-buttons"><button class="secondary reaction-choice" onclick="videoReact(6, '🥹 मनाला स्पर्श झाला…')">🥹 मनाला भिडलं</button><button class="secondary reaction-choice" onclick="videoReact(6, '😍 किती गोड सरप्राइज!')">😍 खूप गोड</button><button class="secondary reaction-choice" onclick="videoReact(6, '🔁 हे पुन्हा बघणार!')">🔁 पुन्हा बघेन</button></div>
+<div aria-live="polite" class="video-reaction-result" id="videoReaction6"></div><div class="actions"><button class="secondary" onclick="prev()">← मागे</button><button class="primary" onclick="next()">शेवटचं गुपित उघड 💝</button></div></section>
+<section class="page video-single-page extra-dream-page final-secret-video video-page-30">
+<div class="pagecount"></div><div class="kicker">फक्त तुझ्यासाठी, अनिशू… शेवटचं गुपित 💗</div>
+<div class="video-surprise-icon">🎁</div><h2>हे शेवटचं सरप्राइज तुझ्यासाठीच… 🥹💖</h2>
+<p class="final-surprise-intro">यात काय आहे ते आधी सांगणार नाही गं… प्ले कर आणि स्वतः अनुभव. हा छोटासा व्हिडिओ तुझ्यासाठी माझ्या मनापासूनची भेट आहे. 🌷</p>
+<div class="video-single-frame"><video aria-label="अनिशूसाठी शेवटचा गुप्त सरप्राइज व्हिडिओ" controls="" controlslist="nodownload" playsinline="" preload="metadata"><source src="https://www.image2url.com/r2/default/videos/1792344820150-d3cdbb5a-1590-4ce3-82c4-b3d842872131.mp4" type="video/mp4"/>तुझ्या ब्राउझरमध्ये व्हिडिओ चालत नसेल तर <a href="https://www.image2url.com/r2/default/videos/1792344820150-d3cdbb5a-1590-4ce3-82c4-b3d842872131.mp4" rel="noopener" target="_blank">इथे उघड</a>.</video></div>
+<div class="quote-bubble"><p>“माझी गोड अनिशू, हे शेवटचं सरप्राइज पाहताना तुला एकच गोष्ट जाणवावी—तुझ्यासाठी काहीतरी खास करावंसं मला मनापासून वाटलं. प्रत्येक गोष्ट परफेक्ट असेलच असं नाही, पण त्यामागची भावना खरी आहे. तुझं हसू, तुझं मन आणि तुझा आनंद माझ्यासाठी महत्त्वाचा आहे. हे सरप्राइज तुला आवडलं तर तुझं एक गोडसं हसूच माझ्यासाठी पुरेसं आहे. 🥹🩷”</p></div>
+<div class="reaction-prompt">शेवटचं सरप्राइज कसं वाटलं, अनिशू? 💗</div>
+<div class="reaction-buttons"><button class="secondary reaction-choice" onclick="videoReact(7, '🥹 अगदी मनापासून बनवलंय…')">🥹 मनापासून</button><button class="secondary reaction-choice" onclick="videoReact(7, '💗 मला आवडलं!')">💗 आवडलं</button><button class="secondary reaction-choice" onclick="videoReact(7, '🔁 पुन्हा प्ले करेन!')">🔁 पुन्हा बघेन</button></div>
+<div aria-live="polite" class="video-reaction-result" id="videoReaction7"></div><div class="actions"><button class="secondary" onclick="prev()">← मागे</button><button class="primary pressme" onclick="celebrate()">💖 सरप्राइजसाठी प्रेम पाठव</button></div></section>
+</main>
+/* Focused fix requested: smoother page changes + unique Ashu signature highlight only. */
+<style>
+/* Make page switches light without stopping the rose/gift/heart animations on any page. */
+.page.active{animation:ashuPageSwitch .20s ease-out both!important;box-shadow:0 12px 30px #76144320,inset 0 0 0 1px #fff9!important}
+@keyframes ashuPageSwitch{from{opacity:.72;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+.page.active .heartbig{animation:heartbeat 1.15s infinite!important;filter:drop-shadow(0 8px 8px #f45aa977)}
+.page.active .kicker,.page.active h1,.page.active h2,.page.active p,.page.active .pill,.page.active .promise-card,.page.active .timeline,.page.active .memory-grid,.page.active .photo-strip,.page.active .secret-letter,.page.active .actions{animation:softReveal .28s ease-out both!important;animation-delay:0s!important}
+/* Less background work on mobile while keeping the same romantic look. */
+.float{filter:none!important;will-change:auto!important}
+.sparkle{animation-duration:3.2s!important}
+@media(max-width:600px){.page{box-shadow:0 8px 22px #76144320,inset 0 0 0 1px #fff9!important}.passage-heart{opacity:.18!important}}
+/* Ashu tag: signature shimmer + orbiting star; glow stays static to avoid expensive shadow animation. */
+.signature{isolation:isolate;overflow:hidden;border:1.5px solid #fff!important;border-radius:8px 19px 8px 19px!important;background:linear-gradient(110deg,#fffaff 0%,#ffd0e8 24%,#fff 43%,#ff83bd 57%,#fff3fa 72%,#ffd0e8 100%)!important;background-size:220% 100%!important;color:#93064e!important;font-weight:900!important;letter-spacing:.25px;text-shadow:0 1px 0 #fff,0 0 8px #ff69b4b0;box-shadow:0 0 0 2px #ff8fc766,0 0 15px 3px #ff3e9b66,0 5px 16px #a9005850,inset 0 1px 0 #fff!important;animation:ashuTagShine 3.8s linear infinite!important}
+.signature:before{content:'✦';position:absolute;left:7px;top:0;font-size:11px;color:#ff168b;text-shadow:0 0 8px #ff168b;animation:ashuTagOrbit 1.6s ease-in-out infinite alternate;pointer-events:none}
+.signature:after{content:'✧';position:absolute;right:7px;bottom:0;font-size:12px;color:#fff;text-shadow:0 0 8px #ff168b,0 0 13px #ff168b;animation:ashuTagTwinkle 1.25s ease-in-out infinite alternate;pointer-events:none}
+@keyframes ashuTagShine{0%{background-position:100% 50%}100%{background-position:-120% 50%}}
+@keyframes ashuTagOrbit{from{transform:translateY(1px) rotate(-18deg) scale(.85);opacity:.65}to{transform:translateY(-1px) rotate(28deg) scale(1.2);opacity:1}}
+@keyframes ashuTagTwinkle{from{transform:scale(.75) rotate(0);opacity:.55}to{transform:scale(1.18) rotate(18deg);opacity:1}}
+@media(prefers-reduced-motion:reduce){.signature,.signature:before,.signature:after,.page.active{animation:none!important}.page.active .heartbig{animation:heartbeat 1.15s infinite!important}}
+</style>
+<style>
+.extra-dream-page .video-single-frame{animation:dreamFloat 4s ease-in-out infinite,extraGlow 3.8s ease-in-out infinite alternate!important}
+.extra-dream-page .video-single-frame video{border:2px solid #fff;box-shadow:0 0 0 2px #f5b6d4,0 0 24px #f18abc66!important}
+.extra-dream-page .quote-bubble{background:linear-gradient(135deg,#fffafd,#ffe8f3,#fff)!important}
+.final-secret-video{background-image:radial-gradient(ellipse at 50% 10%,#ffd9ed 0,transparent 58%)}
+.final-secret-video .video-surprise-icon{animation:heartbeat 1.4s infinite,finalGiftGlow 2.2s ease-in-out infinite alternate}
+.final-surprise-intro{padding:10px 13px;border-radius:16px;background:#fff8fc;border:1px solid #f4c4db}
+@keyframes extraGlow{from{filter:drop-shadow(0 0 2px #ff9dca)}to{filter:drop-shadow(0 0 12px #ff74b8)}}
+@keyframes finalGiftGlow{from{text-shadow:0 0 5px #ff8fc9;transform:scale(1)}to{text-shadow:0 0 22px #ff4ca5;transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.extra-dream-page .video-single-frame,.final-secret-video .video-surprise-icon{animation:none!important}}
+</style>
+<script>
+function videoReact(i, message){const el=document.getElementById('videoReaction'+i);if(el){el.textContent=message;el.animate([{transform:'scale(.94)',opacity:.5},{transform:'scale(1)',opacity:1}],{duration:260});}}
+const pages=[...document.querySelectorAll('.page')];let current=0;
+function show(i){current=Math.max(0,Math.min(pages.length-1,i));document.querySelectorAll('video').forEach(v=>{if(!pages[current].contains(v)&&!v.paused)v.pause();});pages.forEach((p,j)=>{p.classList.toggle('active',j===current);const count=p.querySelector('.pagecount');if(count)count.textContent=(j+1)+' / '+pages.length;});const fill=document.getElementById('progressFill');if(fill)fill.style.width=((current+1)/pages.length*100)+'%';}
+function next(){if(current<pages.length-1)show(current+1);else celebrate();syncMusicWithPage()}function prev(){show(current-1);syncMusicWithPage()}
+// Music starts when the visitor reaches page 2.
+// All three songs play one after another; music does not play on the first page.
+const lovePlaylist=[
+ 'https://mp3tourl.com/audio/1792347315164-dc792fe3-e735-4d46-a4a3-48c598e01e8e.mp3'
+];
+const loveAudio=new Audio();loveAudio.preload='auto';loveAudio.volume=0.72;
+let playlistStarted=false,playlistIndex=0,musicAllowed=false,musicFinished=false;
+function playPlaylistTrack(index){playlistIndex=index;if(index>=lovePlaylist.length){musicFinished=true;loveAudio.pause();return;}loveAudio.src=lovePlaylist[index];loveAudio.load();const attempt=loveAudio.play();if(attempt&&typeof attempt.catch==='function')attempt.catch(()=>{const msg=document.getElementById('musicHint');if(msg)msg.textContent='🎵 संगीत सुरू करण्यासाठी पानावर पुन्हा एकदा टॅप कर.';});}
+loveAudio.addEventListener('ended',()=>{
+  // Loop the single background song from page 2 onward, but never over a playing video.
+  if(musicAllowed && !anyVideoPlaying()){musicFinished=false;playPlaylistTrack(0);}
+  else {musicFinished=false;playlistStarted=false;loveAudio.pause();}
+});
+function anyVideoPlaying(){return Array.from(document.querySelectorAll('video')).some(v=>!v.paused&&!v.ended);}
+function syncMusicWithPage(){musicAllowed=current>=1;if(!musicAllowed||anyVideoPlaying()){loveAudio.pause();return;}if(musicFinished)return;if(!playlistStarted){playlistStarted=true;playPlaylistTrack(0);}else if(loveAudio.paused){const attempt=loveAudio.play();if(attempt&&typeof attempt.catch==='function')attempt.catch(()=>{});}}
+// Pause background music while any dream video is playing; resume it when all videos pause/end.
+document.querySelectorAll('video').forEach(video=>{video.addEventListener('play',()=>{document.querySelectorAll('video').forEach(other=>{if(other!==video&&!other.paused)other.pause();});loveAudio.pause();});const resumeIfReady=()=>{if(!anyVideoPlaying())syncMusicWithPage();};video.addEventListener('pause',resumeIfReady);video.addEventListener('ended',resumeIfReady);});
+function toggleLetter(){const letter=document.getElementById("secretLetter");letter.classList.toggle("open");if(letter.classList.contains("open")){letter.scrollIntoView({behavior:"smooth",block:"nearest"});}}
+function reply(choice){const out=document.getElementById("replyResult");const messages={yes:"तुझं ऐकून मला आनंद होईल गं. आपण दोघांना सोयीचं होईल असा प्लॅन शांतपणे करूया. ❤️",talk:"नक्की अनिशू. आधी शांतपणे बोलूया; तुझं म्हणणं मला ऐकायचं आहे. 💗",time:"ठीक आहे गं. तुला जितका वेळ हवा तितका घे. मी तुझ्या निर्णयाचा आदर करेन. 🤍"};out.textContent=messages[choice]||"तुझं मन मोकळेपणाने सांग. 💗";}
+function celebrate(){for(let i=0;i<40;i++){let e=document.createElement('div');e.className='confetti';e.textContent=['💗','💕','💖','🌸','✨','🩷','♡'][Math.floor(Math.random()*7)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(16+Math.random()*24)+'px';e.style.animationDuration=(2.1+Math.random()*2.6)+'s';e.style.animationDelay=(Math.random()*.25)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),5200)}const msg=document.getElementById('finalMsg');msg.textContent='अनिशू, मी तुला खूप miss करतो आणि तुझ्यावर खूप प्रेम करतो. मला जुन्या चुका मागे ठेवून आजच्या क्षणात शांतपणे, छानपणे तुझ्याशी पुन्हा बोलायचं आहे. शक्य असेल तर दिवाळीच्या आधी नागपूरला भेटूया ना. तुझं मन आणि तुझा निर्णय माझ्यासाठी महत्त्वाचा आहे. 💗';msg.classList.remove('soft-reveal');void msg.offsetWidth;msg.classList.add('soft-reveal')}
+function openPhoto(img){const box=document.getElementById('photoLightbox'),big=document.getElementById('lightboxImage');if(!box||!big||!img)return;big.src=img.src;big.alt=img.alt||'आठवणीचा फोटो';box.classList.add('open')}
+function closePhoto(event){const box=document.getElementById('photoLightbox');if(!box)return;if(event){event.stopPropagation();if(event.target!==box&&event.target.tagName!=='BUTTON')return;}box.classList.remove('open')}
+document.addEventListener('click',e=>{const img=e.target.closest('.polaroid img');if(img)openPhoto(img)});document.addEventListener('keydown',e=>{if(e.key==='Escape')closePhoto()})
+function makeHearts(){const root=document.getElementById('hearts');for(let i=0;i<38;i++){const e=document.createElement('div');e.className='float';e.textContent=['💗','💕','🩷','♡','🌸'][Math.floor(Math.random()*5)];e.style.left=Math.random()*100+'%';e.style.fontSize=(16+Math.random()*30)+'px';e.style.opacity=(0.38+Math.random()*0.42);e.style.animationDuration=(7+Math.random()*12)+'s';e.style.animationDelay=(-Math.random()*15)+'s';root.appendChild(e)}for(let i=0;i<14;i++){const e=document.createElement('div');e.className='sparkle';e.textContent='✦';e.style.left=Math.random()*100+'%';e.style.top=Math.random()*100+'%';e.style.color='#fff';e.style.fontSize=(10+Math.random()*20)+'px';root.appendChild(e)}}makeHearts();
+pages.forEach((page)=>{for(let i=0;i<2;i++){const h=document.createElement('span');h.className='passage-heart';h.textContent=['♡','💗','✦','💕'][Math.floor(Math.random()*4)];h.style.left=(5+Math.random()*88)+'%';h.style.top=(8+Math.random()*82)+'%';h.style.animationDelay=(-Math.random()*5)+'s';page.appendChild(h);}});
+show(0);
+document.addEventListener('keydown',e=>{
+  if (e.target && (e.target.closest('input,textarea,button,video,.scratch-cover') || e.target.isContentEditable)) return;
+  if(e.key==='ArrowRight') next();
+  if(e.key==='ArrowLeft') prev();
+});
+let touchStartX=0,touchStartY=0,touchStartTarget=null;
+const appEl=document.getElementById('app');
+appEl.addEventListener('touchstart',e=>{
+  touchStartTarget=e.target;
+  // A swipe used to scratch a surprise must never trigger page navigation.
+  if (e.target.closest('.scratch-cover, video, button, a, input, textarea, .scratch-hint')) { touchStartX=0; touchStartY=0; return; }
+  if(e.touches.length===1){touchStartX=e.touches[0].clientX;touchStartY=e.touches[0].clientY;}
+},{passive:true});
+appEl.addEventListener('touchend',e=>{
+  if(!e.changedTouches.length || !touchStartTarget) return;
+  if (touchStartTarget.closest('.scratch-cover, video, button, a, input, textarea, .scratch-hint')) { touchStartTarget=null; return; }
+  const dx=e.changedTouches[0].clientX-touchStartX,dy=e.changedTouches[0].clientY-touchStartY;
+  if(Math.abs(dx)>85&&Math.abs(dx)>Math.abs(dy)*1.4){if(dx<0)next();else prev();}
+  touchStartTarget=null;
+},{passive:true});
+</script>
+
+<script>
+// Scratch-to-reveal: cover each dream video with a romantic foil card until it is scratched.
+(function initRomanticScratchCards(){
+  const frames = [...document.querySelectorAll('.video-single-page .video-single-frame')];
+  frames.forEach((frame) => {
+    const video = frame.querySelector('video');
+    if (!video || frame.querySelector('.scratch-cover')) return;
+    const cover = document.createElement('canvas');
+    cover.className = 'scratch-cover';
+    cover.setAttribute('aria-label', 'बोटाने घासून सरप्राइज उघड');
+    cover.setAttribute('role', 'button');
+    cover.setAttribute('tabindex', '0');
+    cover.style.touchAction = 'none';
+    const hint = document.createElement('div');
+    hint.className = 'scratch-hint';
+    const isFinal = !!frame.closest('.final-secret-video');
+    hint.innerHTML = '<span class="scratch-heart">' + (isFinal ? '💝' : '💗') + '</span><strong>' +
+      (isFinal ? 'अनिशू, शेवटचं गुपित उघड…' : 'अनिशू, तुझ्यासाठी एक सरप्राइज!') +
+      '</strong><small>✨ व्हिडिओ उघडण्यासाठी इथे बोटाने घास ✨<br>जादू हळूहळू दिसू दे…</small>';
+    frame.appendChild(cover);
+    frame.appendChild(hint);
+    let ctx = null, dragging = false, cleared = false, lastPoint = null, checkTimer = 0;
+
+    function paintCover(){
+      if (cleared) return;
+      const rect = frame.getBoundingClientRect();
+      if (!rect.width || !rect.height) { requestAnimationFrame(paintCover); return; }
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cover.width = Math.round(rect.width * dpr);
+      cover.height = Math.round(rect.height * dpr);
+      cover.style.width = '100%';
+      cover.style.height = '100%';
+      ctx = cover.getContext('2d', {willReadFrequently:true});
+      if (!ctx) return;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const w = rect.width, h = rect.height;
+      const g = ctx.createLinearGradient(0, 0, w, h);
+      g.addColorStop(0, '#f9b8d8'); g.addColorStop(.24, '#ffeaf5');
+      g.addColorStop(.48, '#e99ac3'); g.addColorStop(.7, '#fff1f8'); g.addColorStop(1, '#d86da7');
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+      ctx.globalAlpha = .24;
+      for (let i = 0; i < 100; i++) {
+        const x = (i * 73.7) % w, y = (i * 41.9) % h;
+        ctx.fillStyle = i % 3 === 0 ? '#fff' : '#9f2c69';
+        ctx.beginPath(); ctx.arc(x, y, (i % 3) + .5, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = '#fff9'; ctx.lineWidth = 1.5; ctx.strokeRect(8, 8, w - 16, h - 16);
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = 'bold ' + Math.max(18, Math.min(28, w * .055)) + 'px system-ui,sans-serif';
+      ctx.fillStyle = '#7c174a'; ctx.shadowColor = '#fff'; ctx.shadowBlur = 9;
+      ctx.fillText(isFinal ? 'A LITTLE SECRET FOR YOU' : 'A LITTLE DREAM FOR YOU', w / 2, h * .35);
+      ctx.shadowBlur = 0;
+      ctx.font = Math.max(13, Math.min(18, w * .035)) + 'px system-ui,sans-serif';
+      ctx.fillStyle = '#fff'; ctx.shadowColor = '#8e245b'; ctx.shadowBlur = 5;
+      ctx.fillText('♡  SCRATCH WITH LOVE  ♡', w / 2, h * .65);
+      ctx.shadowBlur = 0;
+    }
+    function coords(e){ const r = cover.getBoundingClientRect(); return {x:e.clientX-r.left, y:e.clientY-r.top}; }
+    function scratchAt(pt){
+      if (!ctx || cleared) return;
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.lineWidth = Math.max(30, Math.min(48, cover.getBoundingClientRect().width * .105));
+      ctx.beginPath();
+      if (lastPoint) { ctx.moveTo(lastPoint.x, lastPoint.y); ctx.lineTo(pt.x, pt.y); }
+      else { ctx.moveTo(pt.x, pt.y); ctx.lineTo(pt.x + .5, pt.y + .5); }
+      ctx.stroke(); lastPoint = pt; hint.classList.add('is-scratching');
+      if (!checkTimer) checkTimer = setTimeout(() => { checkTimer = 0; checkProgress(); }, 130);
+    }
+    function checkProgress(){
+      if (cleared || !ctx) return;
+      try {
+        const data = ctx.getImageData(0, 0, cover.width, cover.height).data;
+        let clear = 0, total = 0; const stride = 32;
+        for (let i = 3; i < data.length; i += 4 * stride) { total++; if (data[i] < 40) clear++; }
+        if (total && clear / total > .34) reveal();
+      } catch (e) { /* Keyboard activation remains available if canvas sampling is blocked. */ }
+    }
+    function reveal(){
+      if (cleared) return;
+      cleared = true; dragging = false;
+      cover.classList.add('is-cleared'); hint.classList.remove('is-scratching'); hint.classList.add('is-cleared');
+      cover.setAttribute('aria-label', 'सरप्राइज उघडलं');
+      setTimeout(() => { cover.remove(); hint.remove(); }, 650);
+      try {
+        video.currentTime = 0;
+        const attempt = video.play();
+        if (attempt && attempt.catch) attempt.catch(() => {
+          const msg = document.createElement('div'); msg.className = 'scratch-play-fallback';
+          msg.textContent = 'सरप्राइज उघडलंय 💗 व्हिडिओ सुरू करण्यासाठी प्ले दाब'; frame.appendChild(msg);
+        });
+      } catch (e) {
+        const msg = document.createElement('div'); msg.className = 'scratch-play-fallback';
+        msg.textContent = 'सरप्राइज उघडलंय 💗 व्हिडिओ सुरू करण्यासाठी प्ले दाब'; frame.appendChild(msg);
+      }
+    }
+    cover.addEventListener('pointerdown', e => { if (cleared) return; e.stopPropagation(); dragging = true; lastPoint = null; if (cover.setPointerCapture) cover.setPointerCapture(e.pointerId); scratchAt(coords(e)); e.preventDefault(); });
+    cover.addEventListener('pointermove', e => { if (!dragging || cleared) return; e.stopPropagation(); scratchAt(coords(e)); e.preventDefault(); });
+    const stop = (e) => { if (e) e.stopPropagation(); dragging = false; lastPoint = null; checkProgress(); };
+    cover.addEventListener('pointerup', stop); cover.addEventListener('pointercancel', stop); cover.addEventListener('lostpointercapture', stop);
+    cover.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); reveal(); } });
+    if (video.readyState >= 1) paintCover();
+    else { video.addEventListener('loadedmetadata', paintCover, {once:true}); setTimeout(() => { if (!ctx) paintCover(); }, 700); }
+    window.addEventListener('resize', () => { if (!cleared) paintCover(); }, {passive:true});
+  });
+})();
+</script>
+
+<style id="page28-next-surprise-button-fix">
+/* Keep the page-28 next-surprise action visible and reachable on small screens. */
+.video-page-28{overflow-y:auto!important;overscroll-behavior:contain!important;padding-bottom:12px!important;}
+.video-page-28 .dream-romantic-actions{position:sticky!important;bottom:max(8px,env(safe-area-inset-bottom))!important;z-index:30!important;width:100%!important;max-width:560px!important;margin:12px auto 4px!important;padding:10px!important;box-sizing:border-box!important;background:linear-gradient(135deg,#fff0f8f2,#ffd9ebf5,#fff7fbf2)!important;backdrop-filter:blur(10px);border:1px solid #f4a9cc!important;border-radius:22px!important;box-shadow:0 8px 26px #a10f5d2e!important;display:flex!important;flex-wrap:wrap!important;gap:8px!important;justify-content:center!important;}
+.video-page-28 .dream-romantic-actions button{flex:1 1 145px!important;min-height:48px!important;white-space:normal!important;line-height:1.35!important;}
+.video-page-28 .dream-romantic-button{position:relative!important;animation:romanticPulse 1.8s ease-in-out infinite,dreamEntryShine 3s linear infinite!important;}
+@media(max-width:600px){.video-page-28 .dream-romantic-actions{padding:8px!important;bottom:max(5px,env(safe-area-inset-bottom))!important}.video-page-28 .dream-romantic-actions button{width:100%!important;flex-basis:100%!important;}}
+@media(prefers-reduced-motion:reduce){.video-page-28 .dream-romantic-button{animation:none!important;}}
+</style>
+</body></html>
